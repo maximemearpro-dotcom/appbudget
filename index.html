@@ -182,8 +182,8 @@ body.listening .mic{background:var(--gold);color:#2a1d00;animation:pulse 1.2s ea
 .prev.bad{background:var(--badbg);border-color:color-mix(in srgb,var(--bad) 40%,transparent)}.prev.bad p:first-child{color:var(--bad);font-weight:800}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .field{display:block;margin-bottom:12px;font-size:13px;font-weight:700;color:var(--mute)}
-.field input,.field select,.sl input,.margefield input{display:block;width:100%;min-height:48px;margin-top:6px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:16px;font-weight:600;color:var(--ink)}
-.field input:focus,.sl input:focus,.margefield input:focus,.express input:focus,.filters input:focus,.amt:focus-within{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 16%,transparent)}
+.field input,.field select,.sl input,.margefield input,.ctadd input{display:block;width:100%;min-height:48px;margin-top:6px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:16px;font-weight:600;color:var(--ink)}
+.field input:focus,.sl input:focus,.margefield input:focus,.ctadd input:focus,.express input:focus,.filters input:focus,.amt:focus-within{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 16%,transparent)}
 .flabel{margin:2px 0 8px;font-size:13px;font-weight:700;color:var(--mute)}
 .check{display:flex;align-items:center;gap:12px;margin:4px 0 14px;font-size:15px;font-weight:700}
 .check input{width:22px;height:22px;flex:none;accent-color:var(--brand)}
@@ -457,6 +457,44 @@ body[data-tab=projets] .per,body[data-tab=projets] .strip,body[data-tab=evolutio
 .fab{position:fixed;z-index:11;right:max(18px,calc(50% - 262px));bottom:calc(86px + env(safe-area-inset-bottom));width:60px;height:60px;border:0;border-radius:50%;background:var(--brand);color:var(--onbrand);display:grid;place-items:center;box-shadow:0 10px 24px color-mix(in srgb,var(--brand) 40%,transparent)}
 .fab svg{width:30px;height:30px}.fab:active{transform:scale(.96)}.fab:disabled{opacity:.5}
 body[data-tab=projets] .fab{display:none}
+/* menu du bouton + */
+.fab svg{transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+body.fabopen .fab{z-index:17}
+body.fabopen .fab svg{transform:rotate(45deg)}
+.fmShade{position:fixed;inset:0;z-index:15;background:light-dark(rgba(12,18,15,.4),rgba(0,0,0,.6));opacity:0;visibility:hidden;touch-action:none;transition:opacity .18s ease,visibility 0s linear .2s}
+body.fabopen .fmShade{opacity:1;visibility:visible;transition:opacity .18s ease,visibility 0s}
+.fmenu{position:fixed;z-index:16;right:max(18px,calc(50% - 262px));bottom:calc(160px + env(safe-area-inset-bottom));width:min(330px,calc(100vw - 36px));max-height:calc(100dvh - 200px - env(safe-area-inset-bottom) - env(safe-area-inset-top));overflow:auto;overscroll-behavior:contain;padding:6px;border-radius:24px;background:var(--card);border:1px solid var(--line2);box-shadow:0 18px 48px rgba(0,0,0,.24);transform-origin:calc(100% - 24px) calc(100% + 40px);opacity:0;visibility:hidden;transform:translate3d(0,12px,0) scale(.94);transition:opacity .16s ease,transform .22s cubic-bezier(.2,.8,.2,1),visibility 0s linear .22s}
+body.fabopen .fmenu{opacity:1;visibility:visible;transform:none;transition:opacity .16s ease,transform .22s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.fmi{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 10px;border:0;border-radius:18px;background:none;text-align:left;color:var(--ink);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fmi b{display:block;font-size:15.5px;font-weight:800;line-height:1.25}
+.fmi small{display:block;margin-top:2px;font-size:12.5px;font-weight:600;line-height:1.3;color:var(--mute)}
+.fmi:active,.fmi:focus-visible{background:var(--card2);outline:none}
+@media(hover:hover){.fmi:hover{background:var(--card2)}}
+.fmi.main{margin-top:2px;background:color-mix(in srgb,var(--brand) 13%,var(--card))}
+.fmi.main:active,.fmi.main:focus-visible{background:color-mix(in srgb,var(--brand) 22%,var(--card))}
+.fmi.main .cic{background:var(--brand);color:var(--onbrand)}
+.fmi.danger b{color:var(--neg)}
+.fmsep{height:1px;margin:4px 12px;background:var(--line)}
+/* mes catégories de dépenses */
+.ctscope{margin:-4px 2px 14px;font-size:13.5px;font-weight:600;color:var(--mute)}
+.ctadd{display:flex;gap:8px;align-items:stretch}
+.ctadd input{flex:1;min-width:0;margin-top:0}
+.ctadd .primary{width:auto;margin:0;padding:0 18px;min-height:48px}
+.cttype{margin:10px 0 4px}
+.ctsec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:22px 2px 8px}
+.ctsec h3{margin:0;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.ctsec span{font-size:12.5px;font-weight:700;color:var(--mute)}
+.ctlist{list-style:none;margin:0;padding:0 14px}
+.ctlist>li{border-bottom:1px solid var(--line)}.ctlist>li:last-child{border-bottom:0}
+.ctrow{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:58px;padding:8px 0;cursor:pointer}
+.ctrow .cic{width:36px;height:36px}
+.ctrow b{display:block;font-size:15px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.ctrow small{display:block;margin-top:2px;font-size:12.5px;font-weight:600;color:var(--mute)}
+.ctrow input{width:24px;height:24px;margin:0;accent-color:var(--brand);cursor:pointer}
+.ctdel{display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:50%;background:var(--card2);color:var(--neg)}
+.ctdel .i{width:18px;height:18px}
+.ctempty{padding:16px 0;font-size:14px;font-weight:600;color:var(--mute)}
+#bCats{display:block;margin-top:4px}
 .toast{bottom:calc(164px + env(safe-area-inset-bottom))}
 
 /* projets : conseil du mois */
@@ -743,6 +781,7 @@ body.nohelp .help{display:none!important}
       <div class="card tapcard" id="subsCard" hidden role="button" tabindex="0"></div>
     </div>
     <button class="primary" id="editBudget"><i data-ico="pencil"></i>Modifier le budget du mois</button>
+    <button class="textbtn" id="bCats">Choisir mes catégories de dépenses…</button>
     <button class="textbtn" id="bReset" hidden>Réinitialiser ce mois…</button>
   </section>
 
@@ -764,7 +803,17 @@ body.nohelp .help{display:none!important}
     <button class="tb" data-tab="projets"><span class="tbi"><i data-ico="target"></i></span>Projets</button>
   </div>
 </nav>
-<button class="fab" id="addBtn" aria-label="Ajouter une opération"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M12 5v14M5 12h14"/></svg></button>
+<button class="fab" id="addBtn" aria-label="Ajouter une opération et autres actions" aria-haspopup="menu" aria-expanded="false" aria-controls="fabMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M12 5v14M5 12h14"/></svg></button>
+<div class="fmShade" id="fmShade" aria-hidden="true"></div>
+<div class="fmenu" id="fabMenu" role="menu" aria-label="Que voulez-vous faire ?" aria-hidden="true" inert>
+  <button type="button" class="fmi danger" role="menuitem" id="fmReset"><span class="cic t-terra"><i data-ico="trash"></i></span><span><b>Réinitialiser un mois</b><small>Effacer les données du mois choisi</small></span></button>
+  <div class="fmsep" role="separator"></div>
+  <button type="button" class="fmi" role="menuitem" id="fmCopy"><span class="cic t-green"><i data-ico="copy"></i></span><span><b>Copier le mois pour Excel</b><small id="fmCopySub"></small></span></button>
+  <button type="button" class="fmi" role="menuitem" id="fmGuide"><span class="cic t-gold"><i data-ico="info"></i></span><span><b>Revoir le guide de bienvenue</b><small id="fmGuideSub"></small></span></button>
+  <button type="button" class="fmi" role="menuitem" id="fmRefunds"><span class="cic t-teal"><i data-ico="swap"></i></span><span><b>Remboursements entre amis</b><small id="fmRefundsSub"></small></span></button>
+  <button type="button" class="fmi" role="menuitem" id="fmSubs"><span class="cic t-rose"><i data-ico="repeat"></i></span><span><b>Mes abonnements</b><small id="fmSubsSub"></small></span></button>
+  <button type="button" class="fmi main" role="menuitem" id="fmAdd"><span class="cic"><i data-ico="plusI"></i></span><span><b>Nouvelle dépense</b><small>ou une rentrée d'argent</small></span></button>
+</div>
 
 <div class="sheet" id="addSheet" hidden role="dialog" aria-modal="true" aria-labelledby="addTitle">
   <div class="panel">
@@ -875,6 +924,7 @@ body.nohelp .help{display:none!important}
     </div>
     <div class="card menu">
       <button class="mrow" id="acPhotos"><span class="cic t-teal"><i data-ico="image"></i></span>Photos du bandeau<i data-ico="chevR"></i></button>
+      <button class="mrow" id="acCats"><span class="cic t-gold"><i data-ico="list"></i></span>Mes catégories de dépenses<i data-ico="chevR"></i></button>
       <button class="mrow" id="acSubs"><span class="cic t-rose"><i data-ico="repeat"></i></span>Mes abonnements<i data-ico="chevR"></i></button>
       <button class="mrow" id="acRefunds"><span class="cic t-teal"><i data-ico="swap"></i></span>Remboursements entre amis<i data-ico="chevR"></i></button>
       <button class="mrow" id="acGuide"><span class="cic t-gold"><i data-ico="info"></i></span>Revoir le guide de bienvenue<i data-ico="chevR"></i></button>
@@ -892,7 +942,7 @@ body.nohelp .help{display:none!important}
       <button class="btn danger" id="acDelete">Supprimer mon compte et mes données</button>
       <p class="err" id="acErr" style="margin-top:8px"></p>
     </div>
-    <p class="foot center">Mon budget · version 5.2</p>
+    <p class="foot center">Mon budget · version 5.4</p>
   </div>
 </div>
 
@@ -1043,6 +1093,32 @@ body.nohelp .help{display:none!important}
 </div>
 
 <div class="tip" id="tip" hidden role="status"></div>
+<div class="sheet full" id="catSheet" hidden role="dialog" aria-modal="true" aria-labelledby="ctTitle">
+  <div class="panel">
+    <div class="ph"><h2 id="ctTitle">Mes catégories de dépenses</h2><button class="x" data-close="catSheet" aria-label="Fermer">×</button></div>
+    <p class="ctscope" id="ctScope"></p>
+    <div id="ctNoBud" hidden>
+      <div class="card"><p class="say" id="ctNoBudMsg" style="margin:0"></p></div>
+      <button class="primary" id="ctMakeBud"><i data-ico="pencil"></i><span id="ctMakeBudTxt">Créer le budget du mois</span></button>
+    </div>
+    <div id="ctBody">
+      <div class="card">
+        <label class="field" for="ctName" style="margin-bottom:8px">Ajouter ma propre catégorie</label>
+        <div class="ctadd"><input id="ctName" maxlength="60" placeholder="ex. Bricolage, Tabac…" autocomplete="off" enterkeyhint="done"><button class="primary" id="ctAdd" type="button">Ajouter</button></div>
+        <div class="seg cttype" id="ctType" role="group" aria-label="Type de la nouvelle catégorie"><button type="button" data-ct="variable" class="on">Charge variable</button><button type="button" data-ct="fixe">Charge fixe</button></div>
+        <p class="small" id="ctTypeHelp" style="margin:6px 2px 0"></p>
+        <p class="err" id="ctErr" role="alert"></p>
+      </div>
+      <div class="ctsec"><h3>Mes catégories</h3><span id="ctMineN"></span></div>
+      <div class="card"><ul class="ctlist" id="ctMine"></ul></div>
+      <div class="ctsec"><h3>Proposées · charges variables</h3><span id="ctN-variable"></span></div>
+      <div class="card"><ul class="ctlist" id="ctProp-variable"></ul></div>
+      <div class="ctsec"><h3>Proposées · charges fixes</h3><span id="ctN-fixe"></span></div>
+      <div class="card"><ul class="ctlist" id="ctProp-fixe"></ul></div>
+      <p class="small" style="margin:14px 2px 4px">Cochez les catégories que vous utilisez : elles apparaissent quand vous ajoutez une dépense, avec un budget à 0 € que vous pouvez fixer dans Budget › Modifier le budget du mois. Une catégorie qui a déjà des opérations ce mois-ci ne peut pas être retirée.</p>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast" hidden role="status"><span id="tMsg"></span><button id="tUndo">Annuler</button></div>
 
 <script src="vendor/supabase.js"></script>
@@ -1131,6 +1207,7 @@ const ICONS = {
   trash:'<path d="M4.5 7h15M10 11v6M14 11v6M6.5 7l.8 11.2A2 2 0 0 0 9.3 20h5.4a2 2 0 0 0 2-1.8L17.5 7M9.5 7V4.5h5V7"/>'
 };
 const ICON_RULES = [
+  ["beaute coiff esthetique maquillage", "spark", "rose"],
   ["peage", "fuel", "slate"],
   ["epargne livret pea economie placement", "piggy", "green"],
   ["salaire paie paye", "briefcase", "green"],
@@ -1150,15 +1227,18 @@ const ICON_RULES = [
   ["sport salle", "dumbbell", "teal"],
   ["cadeau", "gift", "violet"],
   ["maison equipement meuble deco", "sofa", "terra"],
-  ["animal chat chien veto", "paw", "gold"],
+  ["animal animaux chat chien veto", "paw", "gold"],
   ["impot taxe", "bank", "slate"],
   ["formation ecole etude livre", "book", "blue"],
-  ["imprevu divers autre", "spark", "violet"]];
+  ["imprevu divers autre", "spark", "violet"],
+  ["dons association", "gift", "green"],
+  ["enfant creche nounou bebe", "book", "teal"],
+  ["banque bancaire credit pret", "bank", "slate"]];
 document.body.insertAdjacentHTML("afterbegin", `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${Object.entries(ICONS).map(([k, v]) => `<symbol id="ic-${k}" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${v}</g></symbol>`).join("")}</defs></svg>`);
 const svgI = name => `<svg class="i" aria-hidden="true"><use href="#ic-${ICONS[name] ? name : "tag"}"/></svg>`;
 const CL = new Map();
 const catLook = name => memo(CL, String(name || ""), () => catLook0(name));
-const catLook0 = name => { const n = String(name || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); for (const [words, icon, tint] of ICON_RULES) if (words.split(" ").some(w => n.includes(w))) return {icon, tint}; return {icon:"tag", tint:"slate"}; };
+const catLook0 = name => { const n = String(name || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); for (const [words, icon, tint] of ICON_RULES) if (words.split(" ").some(w => w.length <= 3 ? new RegExp("(^|[^a-z0-9])" + w + "([^a-z0-9]|$)").test(n) : n.includes(w))) return {icon, tint}; return {icon:"tag", tint:"slate"}; };
 const badge = (name, cls = "", force) => { const l = force || catLook(name); return `<span class="cic t-${l.tint} ${cls}">${svgI(l.icon)}</span>`; };
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1473,7 +1553,7 @@ function renderOps(ready, c){
       return `<li class="tx tap" data-edit="${esc(t.id)}"><div class="txin">${plus && !catLook(t.cat).icon.match(/coins|briefcase|piggy/) ? badge("", "", {icon:"coins", tint:"green"}) : badge(t.cat)}<span>${esc(t.cat)}${t.label ? `<br><span class="small">${esc(t.label)}</span>` : ""}</span><span class="num ${plus ? "pos" : "neg"}">${plus ? "+" : "−"}${e2(Number(t.amount) || 0)}</span></div></li>`;
     }).join("");
     return `<div class="dgrp"><div class="dhead">${head}<em class="${net >= 0 ? "pos" : "neg"}">${net >= 0 ? "+" : "−"}${e2(Math.abs(net))}</em></div><ul class="rows">${rows}</ul></div>`;
-  }).join("") || `<div class="card ecard">${!ready ? "Chargement…" : txs.length ? "Aucune opération ne correspond à la recherche." : "Aucune opération ce mois-ci.<br>Touchez le bouton + pour en ajouter une."}</div>`;
+  }).join("") || `<div class="card ecard">${!ready ? "Chargement…" : txs.length ? "Aucune opération ne correspond à la recherche." : "Aucune opération ce mois-ci.<br>Touchez le bouton +, puis « Nouvelle dépense »."}</div>`;
 }
 
 /* ---------- budget ---------- */
@@ -1484,6 +1564,7 @@ function renderBudget(c, ready){
   $("bMain").hidden = !has;
   $("editBudget").hidden = !has; $("editBudget").disabled = !db || readOnly || !ready;
   $("bReset").hidden = !(ready && db && !readOnly && (c.b || txs.length));
+  $("bCats").hidden = !(db && !readOnly);
   if (!has) return;
   // budget du quotidien
   const lim = c.varBudget, sp = r2(c.varSpent - c.horsDep), over = lim > 0 && sp > lim + 0.004, near = !over && lim > 0 && sp >= .9 * lim;
@@ -1644,7 +1725,7 @@ function setTab(t, fromHash){
   if (t === "bilan") anMode = "annee"; else if (t === "graphiques") anMode = "mois";
   t = {mois:"accueil", analyse:"evolution", graphiques:"evolution", bilan:"evolution"}[t] || t;
   if (!TABS.includes(t)) t = "accueil";
-  tab = t; document.body.dataset.tab = t; hideTip(); syncAn();
+  tab = t; document.body.dataset.tab = t; hideTip(); syncAn(); closeFab();
   TABS.forEach(x => { $("tab-" + x).hidden = x !== t; });
   document.querySelectorAll(".tb").forEach(b => { b.classList.toggle("on", b.dataset.tab === t); b.setAttribute("aria-current", b.dataset.tab === t ? "page" : "false"); });
   if (!fromHash && location.hash !== "#" + t) { try { history.replaceState(null, "", "#" + t); } catch(e){ location.hash = t; } }
@@ -1677,7 +1758,8 @@ function drawChips(auto = true){
   const others = list.filter(x => !isMain(x));
   const showAll = allCats || !others.length || others.length === list.length || (selCat && others.some(x => x.id === selCat.id));
   const chip = x => `<button type="button" class="chip${selCat && selCat.id === x.id ? " on" : ""}" role="option" aria-selected="${!!(selCat && selCat.id === x.id)}" data-id="${esc(x.id)}">${badge(x.name)}${esc(x.name)}</button>`;
-  $("aCats").innerHTML = (showAll ? list : list.filter(isMain)).map(chip).join("") + (showAll ? "" : `<button type="button" class="chip more" data-more="1">+ Autres catégories (${others.length})</button>`);
+  $("aCats").innerHTML = (showAll ? list : list.filter(isMain)).map(chip).join("") + (showAll ? "" : `<button type="button" class="chip more" data-more="1">+ Autres catégories (${others.length})</button>`)
+    + (kind === "depense" && db && !readOnly ? `<button type="button" class="chip more" data-cats="1">${svgI("pencil")}Modifier la liste</button>` : "");
   preview();
 }
 function setKind(k){
@@ -2035,6 +2117,133 @@ async function saveSetup(){
   try { await db.doc("months/" + cur).set({...keep, lines, marge:m, updatedAt:Date.now()}); $("setup").hidden = true; toast("Budget de " + label(cur) + " enregistré"); }
   catch(e){ $("sErr").textContent = errMsg(e); }
   finally { $("sSave").disabled = false; }
+}
+
+/* ---------- mes catégories de dépenses ---------- */
+const CAT_PROPOSED = {
+  variable:[...TEMPLATE.filter(([t]) => t === "variable").map(([, n]) => n), "Animaux", "Enfants & école", "Sport", "Maison & équipement", "Beauté & coiffure", "Transports en commun", "Dons & associations"],
+  fixe:[...TEMPLATE.filter(([t]) => t === "fixe").map(([, n]) => n), "Impôts", "Frais bancaires", "Crédit consommation", "Garde d'enfants"]
+};
+const CT_HELP = {variable:"Dépenses qui varient d'un mois à l'autre (courses, sorties, loisirs…).", fixe:"Montant régulier, souvent prélevé (loyer, factures, crédits…)."};
+const ctKey = n => norm(n).replace(/\s+/g, " ").trim();
+const CT_PROP_KEYS = new Set([...CAT_PROPOSED.variable, ...CAT_PROPOSED.fixe].map(ctKey));
+let ctFrom = null, ctNew = null, ctType = "variable", ctBusy = false;
+const ctLines = () => months[cur] && Array.isArray(months[cur].lines) ? months[cur].lines : null;
+const ctFind = (lines, name) => (lines || []).find(l => l && ctKey(l.name) === ctKey(name));
+const ctUses = id => txs.filter(t => t.lineId === id).length;
+function ctInfo(l){
+  const p = [], n = loaded.tx ? ctUses(l.id) : 0, a = Number(l.amount) || 0;
+  if (a > 0) p.push(e0(a) + (l.type === "fixe" ? "" : " prévus") + (l.type === "fixe" && l.day ? " · prélevé le " + l.day : ""));
+  if (n) p.push(n + " opération" + (n > 1 ? "s" : "") + " en " + monthWord(cur));
+  return p.join(" · ");
+}
+function setCtType(t){
+  ctType = t === "fixe" ? "fixe" : "variable";
+  $("ctType").querySelectorAll("[data-ct]").forEach(b => { b.classList.toggle("on", b.dataset.ct === ctType); b.setAttribute("aria-pressed", String(b.dataset.ct === ctType)); });
+  $("ctTypeHelp").textContent = CT_HELP[ctType];
+}
+function openCats(from){
+  if (!db || readOnly) return;
+  ctFrom = from || null; ctNew = null; $("ctName").value = ""; $("ctErr").textContent = ""; setCtType("variable");
+  drawCats(); $("toast").hidden = true; hideTip();
+  $("catSheet").hidden = false; $("catSheet").querySelector(".panel").scrollTop = 0;
+}
+function drawCats(){
+  const lines = ctLines(), has = !!lines;
+  $("ctScope").textContent = has ? "Pour " + label(cur) + " et les mois suivants. Les mois passés ne changent pas." : label(cur);
+  $("ctNoBud").hidden = has; $("ctBody").hidden = !has;
+  if (!has){
+    $("ctNoBudMsg").textContent = "Vos catégories de dépenses sont les lignes du budget du mois, et " + label(cur) + " n'a pas encore de budget. Créez-le d'abord : il reprend automatiquement les catégories du mois précédent.";
+    $("ctMakeBudTxt").textContent = "Créer le budget de " + monthWord(cur); return;
+  }
+  const exp = lines.filter(l => l && (l.type === "variable" || l.type === "fixe"));
+  const mine = exp.filter(l => !CT_PROP_KEYS.has(ctKey(l.name)));
+  $("ctMineN").textContent = mine.length ? String(mine.length) : "";
+  $("ctMine").innerHTML = mine.length ? mine.map(l => `<li><div class="ctrow" style="cursor:default">${badge(l.name)}<span><b>${esc(l.name)}</b><small>${esc([l.type === "fixe" ? "Charge fixe" : "Charge variable", ctInfo(l)].filter(Boolean).join(" · "))}</small></span><button type="button" class="ctdel" data-ctdel="${esc(l.id)}" aria-label="Supprimer la catégorie ${esc(l.name)}">${svgI("trash")}</button></div></li>`).join("")
+    : `<li class="ctempty">Aucune pour l'instant : ajoutez la vôtre ci-dessus.</li>`;
+  for (const t of ["variable", "fixe"]){
+    let on = 0;
+    $("ctProp-" + t).innerHTML = CAT_PROPOSED[t].map(name => {
+      const l = ctFind(exp, name), info = l ? ctInfo(l) : ""; if (l) on++;
+      return `<li><label class="ctrow">${badge(name)}<span><b>${esc(name)}</b>${info ? `<small>${esc(info)}</small>` : ""}</span><input type="checkbox" data-ctname="${esc(name)}" data-cttype="${t}"${l ? " checked" : ""}></label></li>`;
+    }).join("");
+    $("ctN-" + t).textContent = on + " sur " + CAT_PROPOSED[t].length;
+  }
+}
+// identifiant déjà utilisé pour ce nom dans un autre mois : l'historique (Évolution, mémoire des magasins…) reste relié
+function ctReuseId(name, type){
+  for (const ym of Object.keys(months).sort().reverse()){
+    const l = ctFind(months[ym] && months[ym].lines, name);
+    if (l && l.type === type && l.id) return l.id;
+  }
+  return uid();
+}
+// applique un changement au mois affiché et aux mois suivants déjà préparés ; retour arrière possible
+async function catApply(change, msg){
+  const yms = Object.keys(months).filter(k => k >= cur && months[k] && Array.isArray(months[k].lines)).sort();
+  const before = {}, writes = [];
+  for (const ym of yms){
+    const nl = change(months[ym].lines.map(l => ({...l})), ym);
+    if (!nl) continue;
+    before[ym] = months[ym]; writes.push([ym, {...months[ym], lines:nl, updatedAt:Date.now()}]);
+  }
+  if (!writes.length) return false;
+  const refresh = () => { render(); drawCats(); if (!$("addSheet").hidden) drawChips(false); };
+  writes.forEach(([ym, d]) => { months[ym] = d; }); refresh();
+  try { await Promise.all(writes.map(([ym, d]) => db.doc("months/" + ym).set(d))); }
+  catch(e){ for (const ym in before) months[ym] = before[ym]; refresh(); $("ctErr").textContent = errMsg(e); return false; }
+  toast(msg, async () => { for (const ym in before){ months[ym] = before[ym]; await db.doc("months/" + ym).set(before[ym]); } refresh(); });
+  return true;
+}
+async function ctAdd(name, type){
+  const id0 = ctReuseId(name, type);
+  return catApply(lines => {
+    if (ctFind(lines, name)) return null;
+    lines.push({id:lines.some(x => x.id === id0) ? uid() : id0, type, name, amount:0});
+    return lines;
+  }, "« " + name + " » ajoutée");
+}
+async function ctRemove(name){
+  // un mois suivant qui a déjà des opérations dans cette catégorie la garde
+  const keep = [];
+  for (const ym of Object.keys(months).filter(k => k > cur && months[k] && Array.isArray(months[k].lines)).sort()){
+    const l = ctFind(months[ym].lines, name); if (!l) continue;
+    try { const sn = await db.collection("months/" + ym + "/tx").get(); if (sn.docs.some(d => d.exists && d.data().lineId === l.id)) keep.push(ym); }
+    catch(e){ keep.push(ym); }
+  }
+  return catApply((lines, ym) => {
+    if (keep.includes(ym)) return null;
+    const l = ctFind(lines, name); if (!l) return null;
+    return lines.filter(x => x !== l);
+  }, "« " + name + " » retirée" + (keep.length ? " (gardée en " + keep.map(monthWord).join(", ") + ", déjà utilisée)" : ""));
+}
+// retirer : impossible si la catégorie a des opérations ce mois-ci
+function ctBlocked(name){
+  const l = ctFind(ctLines(), name); if (!l) return "";
+  if (!loaded.tx) return "Un instant : les opérations du mois se chargent.";
+  const n = ctUses(l.id);
+  return n ? "« " + l.name + " » a " + n + " opération" + (n > 1 ? "s" : "") + " en " + monthWord(cur) + " : changez-" + (n > 1 ? "les" : "la") + " de catégorie ou supprimez-" + (n > 1 ? "les" : "la") + " d'abord." : "";
+}
+async function ctRun(f){ if (ctBusy) return; ctBusy = true; try { await f(); } finally { ctBusy = false; } }
+async function ctSubmit(){
+  const raw = $("ctName").value.replace(/\s+/g, " ").trim().slice(0, 60);
+  $("ctErr").textContent = "";
+  if (!raw){ $("ctErr").textContent = "Écrivez le nom de la catégorie."; $("ctName").focus(); return; }
+  const lines = ctLines(); if (!lines) return;
+  const ex = ctFind(lines, raw);
+  if (ex){ $("ctErr").textContent = "« " + ex.name + " » existe déjà."; return; }
+  const prop = ["variable", "fixe"].flatMap(t => CAT_PROPOSED[t].map(n => [n, t])).find(([n]) => ctKey(n) === ctKey(raw));
+  const [name, type] = prop || [raw, ctType];
+  await ctRun(async () => { if (await ctAdd(name, type)){ ctNew = name; $("ctName").value = ""; setCtType("variable"); } });
+}
+// en revenant à la saisie : la nouvelle catégorie est déjà choisie
+function afterCats(){
+  if (ctFrom !== "add" || $("addSheet").hidden) { ctFrom = null; return; }
+  if (ctNew && kind === "depense"){
+    const x = catsFor("depense").find(c => ctKey(c.name) === ctKey(ctNew));
+    if (x){ selCat = x; allCats = true; $("aErr").textContent = ""; }
+  }
+  ctFrom = null; ctNew = null; drawChips(false);
 }
 
 /* ---------- exports ---------- */
@@ -2518,7 +2727,7 @@ const ONB = [
    a:() => `<div class="art"><div class="mock"><span class="status" style="background:var(--brandsoft);color:var(--ok)">Vous pouvez épargner</span><span class="bigm">${e0(1050)}</span><span class="barm"><i style="flex:30;background:var(--b)"></i><i style="flex:22;background:var(--y)"></i><i style="flex:8;background:var(--n)"></i><i style="flex:40;background:var(--g)"></i></span><span class="small">Estimation de fin de mois</span></div></div>`},
   {t:"Préparez votre mois en 2 minutes", x:"Indiquez vos revenus, vos charges fixes et un budget par poste (courses, sorties…). Le mois suivant, tout est repris : il suffit d'ajuster.",
    a:() => `<div class="art"><div class="mock">${[["Salaire net","+" + e0(2400)],["Loyer / crédit immobilier","−" + e0(750)],["Courses alimentaires",e0(350)],["Restaurants & sorties",e0(120)]].map(([n, v]) => `<div class="ln">${badge(n)}<span>${esc(n)}</span><b class="num">${v}</b></div>`).join("")}</div></div>`},
-  {t:"Notez une dépense en 3 secondes", x:"Touchez le bouton +, puis tapez ou dictez « courses 23,50 ». Vous êtes prévenu dès qu'un budget déborde. Dans Projets, donnez un but à votre épargne.",
+  {t:"Notez une dépense en 3 secondes", x:"Touchez le bouton + puis « Nouvelle dépense », et tapez ou dictez « courses 23,50 ». Ce même bouton ouvre aussi vos abonnements et les remboursements entre amis. Dans Projets, donnez un but à votre épargne.",
    a:() => `<div class="art"><div class="mock"><div class="fld">courses 23,50 carrefour</div><div class="ln">${badge("Courses alimentaires")}<span>Courses alimentaires</span><b class="num">${e2(23.5)}</b></div><div class="okm">Il restera ${e2(326.5)} sur ce budget.</div></div></div>`}
 ];
 let onbI = 0, onbShown = false;
@@ -3921,7 +4130,79 @@ window.addEventListener("hashchange", () => {
   if (r){ pendingRoute = r; try { history.replaceState(null, "", "#" + tab); } catch(e){} runRoute(); return; }
   if (h && h !== tab) setTab(h, true);
 });
-$("addBtn").onclick = () => openAdd("depense");
+/* ---------- menu du bouton + ---------- */
+function fabOpen(){ return document.body.classList.contains("fabopen"); }
+function drawFab(){
+  const n = txs.length;
+  $("fmCopySub").textContent = !loaded.tx ? label(cur) : n ? label(cur) + " · " + n + " opération" + (n > 1 ? "s" : "") : "Aucune opération en " + monthWord(cur);
+  $("fmGuideSub").textContent = "Les bases de l'appli en " + ONB.length + " étapes";
+  const sm = subs.reduce((a, x) => a + perMonth(x), 0);
+  $("fmSubsSub").textContent = sbLoaded && subs.length ? subs.length + " abonnement" + (subs.length > 1 ? "s" : "") + " · " + e0(sm) + " par mois" : "Ce qu'ils vous coûtent sur l'année";
+  const rt = refundTotals();
+  $("fmRefundsSub").textContent = rt.inn > 0 && rt.out > 0 ? "On vous doit " + e2(rt.inn) + " · vous devez " + e2(rt.out) : rt.inn > 0 ? "On vous doit " + e2(rt.inn) : rt.out > 0 ? "Vous devez " + e2(rt.out) : "Qui a avancé quoi, et qui doit combien";
+  $("fmReset").hidden = !db || readOnly; $("fmReset").nextElementSibling.hidden = $("fmReset").hidden;
+}
+function openFab(kbd){
+  if ($("addBtn").disabled || fabOpen()) return;
+  drawFab(); hideTip(); $("toast").hidden = true;
+  const m = $("fabMenu"); m.inert = false; m.setAttribute("aria-hidden", "false");
+  document.body.classList.add("fabopen");
+  $("addBtn").setAttribute("aria-expanded", "true"); $("addBtn").setAttribute("aria-label", "Fermer le menu");
+  if (kbd) $("fmAdd").focus({preventScroll:true});
+}
+function closeFab(focusBack){
+  if (!fabOpen()) return;
+  const m = $("fabMenu"); document.body.classList.remove("fabopen");
+  m.setAttribute("aria-hidden", "true"); m.inert = true;
+  $("addBtn").setAttribute("aria-expanded", "false"); $("addBtn").setAttribute("aria-label", "Ajouter une opération et autres actions");
+  if (focusBack) $("addBtn").focus({preventScroll:true});
+}
+$("addBtn").onclick = e => { if (fabOpen()) closeFab(e.detail === 0); else openFab(e.detail === 0); };
+$("fmShade").onclick = () => closeFab();
+$("fmShade").addEventListener("touchmove", e => e.preventDefault(), {passive:false});
+const fmGo = f => () => { closeFab(); f(); };
+$("fmAdd").onclick = fmGo(() => openAdd("depense"));
+$("fmSubs").onclick = fmGo(openSubs);
+$("fmRefunds").onclick = fmGo(openRefunds);
+$("fmGuide").onclick = fmGo(openOnb);
+$("fmCopy").onclick = fmGo(copyXl);
+$("fmReset").onclick = fmGo(() => openReset(cur));
+$("bCats").onclick = () => openCats("budget");
+$("acCats").onclick = () => openCats("account");
+$("ctAdd").onclick = ctSubmit;
+$("ctName").addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); ctSubmit(); } });
+$("ctName").addEventListener("input", () => { $("ctErr").textContent = ""; });
+$("ctType").addEventListener("click", e => { const b = e.target.closest("[data-ct]"); if (b) setCtType(b.dataset.ct); });
+$("ctMakeBud").onclick = () => { hideSheet($("catSheet"), true); if (!$("addSheet").hidden) closeAdd(true); openSetup(); };
+$("catSheet").addEventListener("click", e => {
+  const cb = e.target.closest("input[data-ctname]");
+  if (cb){
+    const name = cb.dataset.ctname, type = cb.dataset.cttype;
+    if (ctBusy){ e.preventDefault(); return; }
+    if (!cb.checked){ const why = ctBlocked(name); if (why){ e.preventDefault(); toast(why); return; } ctRun(() => ctRemove(name)); }
+    else ctRun(() => ctAdd(name, type));
+    return;
+  }
+  const del = e.target.closest("[data-ctdel]");
+  if (del){
+    const l = (ctLines() || []).find(x => x.id === del.dataset.ctdel); if (!l || ctBusy) return;
+    const why = ctBlocked(l.name); if (why){ toast(why); return; }
+    ctRun(() => ctRemove(l.name));
+  }
+});
+new MutationObserver(() => { if ($("catSheet").hidden) afterCats(); }).observe($("catSheet"), {attributes:true, attributeFilter:["hidden"]});
+// Échap ferme seulement cette fenêtre si elle est par-dessus la saisie
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("catSheet").hidden && !isLocked()){ e.preventDefault(); e.stopImmediatePropagation(); hideSheet($("catSheet")); } }, true);
+$("fabMenu").addEventListener("keydown", e => {
+  const items = [...$("fabMenu").querySelectorAll(".fmi:not([hidden])")], k = items.indexOf(document.activeElement);
+  const go = i => { e.preventDefault(); items[(i + items.length) % items.length].focus(); };
+  if (e.key === "ArrowDown") go(k + 1); else if (e.key === "ArrowUp") go(k < 0 ? items.length - 1 : k - 1);
+  else if (e.key === "Home") go(0); else if (e.key === "End") go(items.length - 1);
+  else if (e.key === "Tab") closeFab();
+});
+$("addBtn").addEventListener("keydown", e => { if (fabOpen() && (e.key === "ArrowUp" || e.key === "ArrowDown")){ e.preventDefault(); $("fmAdd").focus(); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && fabOpen()){ e.preventDefault(); e.stopImmediatePropagation(); closeFab(true); } }, true);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") closeFab(); });
 $("aMic").onclick = () => { if (!dict) return; if (listening){ dict.stop().catch(() => {}); return; } $("aExpr").value = ""; startDict(); };
 $("aExpr").addEventListener("input", () => { clearTimeout(exprT); exprT = setTimeout(() => applyExpress($("aExpr").value), 350); });
 $("aExpr").addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); clearTimeout(exprT); applyExpress($("aExpr").value); if (parseAmt($("aAmt").value) > 0 && selCat) saveTx(); } });
@@ -3955,7 +4236,7 @@ $("aDel").onclick = () => { if (editing && editing.ym === cur) deleteTx(editing.
 $("aAmt").addEventListener("input", preview);
 $("aDate").addEventListener("input", preview);
 $("aAmt").addEventListener("keydown", e => { if (e.key === "Enter") saveTx(); });
-$("aCats").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; if (b.dataset.more){ allCats = true; drawChips(false); return; } selCat = catsFor(kind).find(x => x.id === b.dataset.id) || null; $("aErr").textContent = ""; drawChips(); });
+$("aCats").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; if (b.dataset.cats){ openCats("add"); return; } if (b.dataset.more){ allCats = true; drawChips(false); return; } selCat = catsFor(kind).find(x => x.id === b.dataset.id) || null; $("aErr").textContent = ""; drawChips(); });
 $("oSearch").addEventListener("input", () => renderOps(loaded.tx));
 $("oKind").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (!b) return; opsKind = b.dataset.k; $("oKind").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); renderOps(loaded.tx); });
 function closeSheet(id, instant){

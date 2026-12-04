@@ -37,7 +37,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{background:var(--bg)}
+html{background:var(--bg);touch-action:manipulation}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -182,8 +182,8 @@ body.listening .mic{background:var(--gold);color:#2a1d00;animation:pulse 1.2s ea
 .prev.bad{background:var(--badbg);border-color:color-mix(in srgb,var(--bad) 40%,transparent)}.prev.bad p:first-child{color:var(--bad);font-weight:800}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .field{display:block;margin-bottom:12px;font-size:13px;font-weight:700;color:var(--mute)}
-.field input,.field select,.sl input,.margefield input{display:block;width:100%;min-height:48px;margin-top:6px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:16px;font-weight:600;color:var(--ink)}
-.field input:focus,.sl input:focus,.margefield input:focus,.express input:focus,.filters input:focus,.amt:focus-within{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 16%,transparent)}
+.field input,.field select,.sl input,.margefield input,.ctadd input{display:block;width:100%;min-height:48px;margin-top:6px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:16px;font-weight:600;color:var(--ink)}
+.field input:focus,.sl input:focus,.margefield input:focus,.ctadd input:focus,.express input:focus,.filters input:focus,.amt:focus-within{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 16%,transparent)}
 .flabel{margin:2px 0 8px;font-size:13px;font-weight:700;color:var(--mute)}
 .check{display:flex;align-items:center;gap:12px;margin:4px 0 14px;font-size:15px;font-weight:700}
 .check input{width:22px;height:22px;flex:none;accent-color:var(--brand)}
@@ -328,7 +328,7 @@ body.listening .mic{background:var(--gold);color:#2a1d00;animation:pulse 1.2s ea
 .hs[data-code=oui],.hs[data-code=partiel]{background:var(--goodbg);color:var(--pos)}
 .hs[data-code=prudence]{background:var(--warnbg);color:var(--warn)}
 .hs[data-code=non]{background:var(--badbg);color:var(--neg)}
-.ib{display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:color-mix(in srgb,var(--card) 90%,transparent);color:var(--ink);box-shadow:0 1px 4px rgb(0 0 0/.1);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.ib{display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:color-mix(in srgb,var(--card) 90%,transparent);color:var(--ink);box-shadow:0 1px 4px rgb(0 0 0/.1)}
 .ib .i{width:21px;height:21px}
 .per{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;align-items:center;margin-top:12px}
 .mnav{width:52px;height:52px;border:0;border-radius:50%;background:none;display:grid;place-items:center;color:var(--ink)}
@@ -447,7 +447,7 @@ body[data-tab=projets] .per,body[data-tab=projets] .strip,body[data-tab=evolutio
 .rows li.sc .cic{width:44px;height:44px}
 
 /* barre d'onglets et bouton + */
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:color-mix(in srgb,var(--head) 94%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:1px solid var(--line2);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--head);border-top:1px solid var(--line2);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
 .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:560px;margin:0 auto}
 .tb{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:60px;padding:4px 0;border:0;background:none;color:var(--mute);font-size:11.5px;font-weight:700}
 .tbi{display:grid;place-items:center;width:56px;height:32px;border-radius:16px;transition:background .2s}
@@ -465,7 +465,7 @@ body.fabopen .fab svg{transform:rotate(45deg)}
 body.fabopen .fmShade{opacity:1;visibility:visible;transition:opacity .18s ease,visibility 0s}
 .fmenu{position:fixed;z-index:16;right:max(18px,calc(50% - 262px));bottom:calc(160px + env(safe-area-inset-bottom));width:min(330px,calc(100vw - 36px));max-height:calc(100dvh - 200px - env(safe-area-inset-bottom) - env(safe-area-inset-top));overflow:auto;overscroll-behavior:contain;padding:6px;border-radius:24px;background:var(--card);border:1px solid var(--line2);box-shadow:0 18px 48px rgba(0,0,0,.24);transform-origin:calc(100% - 24px) calc(100% + 40px);opacity:0;visibility:hidden;transform:translate3d(0,12px,0) scale(.94);transition:opacity .16s ease,transform .22s cubic-bezier(.2,.8,.2,1),visibility 0s linear .22s}
 body.fabopen .fmenu{opacity:1;visibility:visible;transform:none;transition:opacity .16s ease,transform .22s cubic-bezier(.2,.8,.2,1),visibility 0s}
-.fmi{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 10px;border:0;border-radius:18px;background:none;text-align:left;color:var(--ink);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fmi{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:12px;width:100%;min-height:54px;padding:6px 10px;border:0;border-radius:18px;background:none;text-align:left;color:var(--ink);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .fmi b{display:block;font-size:15.5px;font-weight:800;line-height:1.25}
 .fmi small{display:block;margin-top:2px;font-size:12.5px;font-weight:600;line-height:1.3;color:var(--mute)}
 .fmi:active,.fmi:focus-visible{background:var(--card2);outline:none}
@@ -475,6 +475,27 @@ body.fabopen .fmenu{opacity:1;visibility:visible;transform:none;transition:opaci
 .fmi.main .cic{background:var(--brand);color:var(--onbrand)}
 .fmi.danger b{color:var(--neg)}
 .fmsep{height:1px;margin:4px 12px;background:var(--line)}
+@media (max-height:740px){.fmi:not(.main) small{display:none}.fmi{min-height:48px}}
+/* mes catégories de dépenses */
+.ctscope{margin:-4px 2px 14px;font-size:13.5px;font-weight:600;color:var(--mute)}
+.ctadd{display:flex;gap:8px;align-items:stretch}
+.ctadd input{flex:1;min-width:0;margin-top:0}
+.ctadd .primary{width:auto;margin:0;padding:0 18px;min-height:48px}
+.cttype{margin:10px 0 4px}
+.ctsec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:22px 2px 8px}
+.ctsec h3{margin:0;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.ctsec span{font-size:12.5px;font-weight:700;color:var(--mute)}
+.ctlist{list-style:none;margin:0;padding:0 14px}
+.ctlist>li{border-bottom:1px solid var(--line)}.ctlist>li:last-child{border-bottom:0}
+.ctrow{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:58px;padding:8px 0;cursor:pointer}
+.ctrow .cic{width:36px;height:36px}
+.ctrow b{display:block;font-size:15px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.ctrow small{display:block;margin-top:2px;font-size:12.5px;font-weight:600;color:var(--mute)}
+.ctrow input{width:24px;height:24px;margin:0;accent-color:var(--brand);cursor:pointer}
+.ctdel{display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:50%;background:var(--card2);color:var(--neg)}
+.ctdel .i{width:18px;height:18px}
+.ctempty{padding:16px 0;font-size:14px;font-weight:600;color:var(--mute)}
+#bCats{display:block;margin-top:4px}
 .toast{bottom:calc(164px + env(safe-area-inset-bottom))}
 
 /* projets : conseil du mois */
@@ -761,6 +782,7 @@ body.nohelp .help{display:none!important}
       <div class="card tapcard" id="subsCard" hidden role="button" tabindex="0"></div>
     </div>
     <button class="primary" id="editBudget"><i data-ico="pencil"></i>Modifier le budget du mois</button>
+    <button class="textbtn" id="bCats">Choisir mes catégories de dépenses…</button>
     <button class="textbtn" id="bReset" hidden>Réinitialiser ce mois…</button>
   </section>
 
@@ -787,8 +809,10 @@ body.nohelp .help{display:none!important}
 <div class="fmenu" id="fabMenu" role="menu" aria-label="Que voulez-vous faire ?" aria-hidden="true" inert>
   <button type="button" class="fmi danger" role="menuitem" id="fmReset"><span class="cic t-terra"><i data-ico="trash"></i></span><span><b>Réinitialiser un mois</b><small>Effacer les données du mois choisi</small></span></button>
   <div class="fmsep" role="separator"></div>
-  <button type="button" class="fmi" role="menuitem" id="fmCopy"><span class="cic t-green"><i data-ico="copy"></i></span><span><b>Copier le mois pour Excel</b><small id="fmCopySub"></small></span></button>
+  <button type="button" class="fmi" role="menuitem" id="fmLock"><span class="cic t-slate"><i data-ico="lock"></i></span><span><b>Code et Face ID</b><small id="fmLockSub"></small></span></button>
   <button type="button" class="fmi" role="menuitem" id="fmGuide"><span class="cic t-gold"><i data-ico="info"></i></span><span><b>Revoir le guide de bienvenue</b><small id="fmGuideSub"></small></span></button>
+  <button type="button" class="fmi" role="menuitem" id="fmCopy"><span class="cic t-green"><i data-ico="copy"></i></span><span><b>Copier le mois pour Excel</b><small id="fmCopySub"></small></span></button>
+  <button type="button" class="fmi" role="menuitem" id="fmCats"><span class="cic t-gold"><i data-ico="list"></i></span><span><b>Mes catégories de dépenses</b><small id="fmCatsSub"></small></span></button>
   <button type="button" class="fmi" role="menuitem" id="fmRefunds"><span class="cic t-teal"><i data-ico="swap"></i></span><span><b>Remboursements entre amis</b><small id="fmRefundsSub"></small></span></button>
   <button type="button" class="fmi" role="menuitem" id="fmSubs"><span class="cic t-rose"><i data-ico="repeat"></i></span><span><b>Mes abonnements</b><small id="fmSubsSub"></small></span></button>
   <button type="button" class="fmi main" role="menuitem" id="fmAdd"><span class="cic"><i data-ico="plusI"></i></span><span><b>Nouvelle dépense</b><small>ou une rentrée d'argent</small></span></button>
@@ -880,17 +904,6 @@ body.nohelp .help{display:none!important}
       <p class="small help" id="autoNote" style="margin:10px 2px 0"></p>
     </div>
     <div class="card">
-      <h2>Sécurité</h2>
-      <label class="check"><input type="checkbox" id="lkOn"><span>Demander un code à l'ouverture</span></label>
-      <div id="lkOpts" hidden>
-        <label class="check" id="lkBioRow" hidden><input type="checkbox" id="lkBioOn"><span>Déverrouiller avec Face ID / Touch ID</span></label>
-        <p class="flabel">Verrouiller quand l'appli est quittée depuis</p>
-        <div class="seg" id="lkDelay"><button data-d="0">Tout de suite</button><button data-d="60">1 minute</button><button data-d="300">5 minutes</button></div>
-        <button class="btn" id="lkChange"><i data-ico="lock"></i>Changer le code</button>
-      </div>
-      <p class="small help" style="margin:6px 2px 0">Le code reste sur ce téléphone : il n'est jamais envoyé sur Internet. En cas d'oubli, il suffit de se reconnecter avec son mot de passe.</p>
-    </div>
-    <div class="card">
       <h2>Sauvegarde complète</h2>
       <p class="lede help">Un seul fichier avec tout votre budget : mois, opérations, projets, abonnements et réglages. Rangez-le dans Fichiers, iCloud Drive ou Google Drive.</p>
       <button class="primary" id="bkSave"><i data-ico="download"></i>Télécharger une sauvegarde</button>
@@ -903,6 +916,8 @@ body.nohelp .help{display:none!important}
     </div>
     <div class="card menu">
       <button class="mrow" id="acPhotos"><span class="cic t-teal"><i data-ico="image"></i></span>Photos du bandeau<i data-ico="chevR"></i></button>
+      <button class="mrow" id="acSec"><span class="cic t-slate"><i data-ico="lock"></i></span>Code et Face ID<i data-ico="chevR"></i></button>
+      <button class="mrow" id="acCats"><span class="cic t-gold"><i data-ico="list"></i></span>Mes catégories de dépenses<i data-ico="chevR"></i></button>
       <button class="mrow" id="acSubs"><span class="cic t-rose"><i data-ico="repeat"></i></span>Mes abonnements<i data-ico="chevR"></i></button>
       <button class="mrow" id="acRefunds"><span class="cic t-teal"><i data-ico="swap"></i></span>Remboursements entre amis<i data-ico="chevR"></i></button>
       <button class="mrow" id="acGuide"><span class="cic t-gold"><i data-ico="info"></i></span>Revoir le guide de bienvenue<i data-ico="chevR"></i></button>
@@ -920,7 +935,7 @@ body.nohelp .help{display:none!important}
       <button class="btn danger" id="acDelete">Supprimer mon compte et mes données</button>
       <p class="err" id="acErr" style="margin-top:8px"></p>
     </div>
-    <p class="foot center">Mon budget · version 5.3</p>
+    <p class="foot center">Mon budget · version 5.5</p>
   </div>
 </div>
 
@@ -1047,6 +1062,22 @@ body.nohelp .help{display:none!important}
   </div>
 </div>
 
+<div class="sheet" id="secSheet" hidden role="dialog" aria-modal="true" aria-labelledby="secTitle">
+  <div class="panel">
+    <div class="ph"><h2 id="secTitle">Code et Face ID</h2><button class="x" data-close="secSheet" aria-label="Fermer">×</button></div>
+    <p class="lede" style="margin:0 2px 12px">Protégez l'appli : à l'ouverture, elle demande votre code à 4 chiffres, ou Face ID / Touch ID si votre téléphone le permet.</p>
+    <div class="card">
+      <label class="check"><input type="checkbox" id="lkOn"><span>Demander un code à l'ouverture</span></label>
+      <div id="lkOpts" hidden>
+        <label class="check" id="lkBioRow" hidden><input type="checkbox" id="lkBioOn"><span>Déverrouiller avec Face ID / Touch ID</span></label>
+        <p class="flabel">Verrouiller quand l'appli est quittée depuis</p>
+        <div class="seg" id="lkDelay"><button data-d="0">Tout de suite</button><button data-d="60">1 minute</button><button data-d="300">5 minutes</button></div>
+        <button class="btn" id="lkChange"><i data-ico="lock"></i>Changer le code</button>
+      </div>
+      <p class="small" style="margin:6px 2px 0">Le code reste sur ce téléphone : il n'est jamais envoyé sur Internet. En cas d'oubli, il suffit de se reconnecter avec son mot de passe.</p>
+    </div>
+  </div>
+</div>
 <div class="sheet" id="pinSheet" hidden role="dialog" aria-modal="true" aria-labelledby="psTitle">
   <div class="panel">
     <div class="ph"><h2 id="psTitle">Choisir un code</h2><button class="x" data-close="pinSheet" aria-label="Fermer">×</button></div>
@@ -1071,6 +1102,32 @@ body.nohelp .help{display:none!important}
 </div>
 
 <div class="tip" id="tip" hidden role="status"></div>
+<div class="sheet full" id="catSheet" hidden role="dialog" aria-modal="true" aria-labelledby="ctTitle">
+  <div class="panel">
+    <div class="ph"><h2 id="ctTitle">Mes catégories de dépenses</h2><button class="x" data-close="catSheet" aria-label="Fermer">×</button></div>
+    <p class="ctscope" id="ctScope"></p>
+    <div id="ctNoBud" hidden>
+      <div class="card"><p class="say" id="ctNoBudMsg" style="margin:0"></p></div>
+      <button class="primary" id="ctMakeBud"><i data-ico="pencil"></i><span id="ctMakeBudTxt">Créer le budget du mois</span></button>
+    </div>
+    <div id="ctBody">
+      <div class="card">
+        <label class="field" for="ctName" style="margin-bottom:8px">Ajouter ma propre catégorie</label>
+        <div class="ctadd"><input id="ctName" maxlength="60" placeholder="ex. Bricolage, Tabac…" autocomplete="off" enterkeyhint="done"><button class="primary" id="ctAdd" type="button">Ajouter</button></div>
+        <div class="seg cttype" id="ctType" role="group" aria-label="Type de la nouvelle catégorie"><button type="button" data-ct="variable" class="on">Charge variable</button><button type="button" data-ct="fixe">Charge fixe</button></div>
+        <p class="small" id="ctTypeHelp" style="margin:6px 2px 0"></p>
+        <p class="err" id="ctErr" role="alert"></p>
+      </div>
+      <div class="ctsec"><h3>Mes catégories</h3><span id="ctMineN"></span></div>
+      <div class="card"><ul class="ctlist" id="ctMine"></ul></div>
+      <div class="ctsec"><h3>Proposées · charges variables</h3><span id="ctN-variable"></span></div>
+      <div class="card"><ul class="ctlist" id="ctProp-variable"></ul></div>
+      <div class="ctsec"><h3>Proposées · charges fixes</h3><span id="ctN-fixe"></span></div>
+      <div class="card"><ul class="ctlist" id="ctProp-fixe"></ul></div>
+      <p class="small" style="margin:14px 2px 4px">Cochez les catégories que vous utilisez : elles apparaissent quand vous ajoutez une dépense, avec un budget à 0 € que vous pouvez fixer dans Budget › Modifier le budget du mois. Une catégorie qui a déjà des opérations ce mois-ci ne peut pas être retirée.</p>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast" hidden role="status"><span id="tMsg"></span><button id="tUndo">Annuler</button></div>
 
 <script src="vendor/supabase.js"></script>
@@ -1159,6 +1216,7 @@ const ICONS = {
   trash:'<path d="M4.5 7h15M10 11v6M14 11v6M6.5 7l.8 11.2A2 2 0 0 0 9.3 20h5.4a2 2 0 0 0 2-1.8L17.5 7M9.5 7V4.5h5V7"/>'
 };
 const ICON_RULES = [
+  ["beaute coiff esthetique maquillage", "spark", "rose"],
   ["peage", "fuel", "slate"],
   ["epargne livret pea economie placement", "piggy", "green"],
   ["salaire paie paye", "briefcase", "green"],
@@ -1178,15 +1236,18 @@ const ICON_RULES = [
   ["sport salle", "dumbbell", "teal"],
   ["cadeau", "gift", "violet"],
   ["maison equipement meuble deco", "sofa", "terra"],
-  ["animal chat chien veto", "paw", "gold"],
+  ["animal animaux chat chien veto", "paw", "gold"],
   ["impot taxe", "bank", "slate"],
   ["formation ecole etude livre", "book", "blue"],
-  ["imprevu divers autre", "spark", "violet"]];
+  ["imprevu divers autre", "spark", "violet"],
+  ["dons association", "gift", "green"],
+  ["enfant creche nounou bebe", "book", "teal"],
+  ["banque bancaire credit pret", "bank", "slate"]];
 document.body.insertAdjacentHTML("afterbegin", `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${Object.entries(ICONS).map(([k, v]) => `<symbol id="ic-${k}" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${v}</g></symbol>`).join("")}</defs></svg>`);
 const svgI = name => `<svg class="i" aria-hidden="true"><use href="#ic-${ICONS[name] ? name : "tag"}"/></svg>`;
 const CL = new Map();
 const catLook = name => memo(CL, String(name || ""), () => catLook0(name));
-const catLook0 = name => { const n = String(name || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); for (const [words, icon, tint] of ICON_RULES) if (words.split(" ").some(w => n.includes(w))) return {icon, tint}; return {icon:"tag", tint:"slate"}; };
+const catLook0 = name => { const n = String(name || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); for (const [words, icon, tint] of ICON_RULES) if (words.split(" ").some(w => w.length <= 3 ? new RegExp("(^|[^a-z0-9])" + w + "([^a-z0-9]|$)").test(n) : n.includes(w))) return {icon, tint}; return {icon:"tag", tint:"slate"}; };
 const badge = (name, cls = "", force) => { const l = force || catLook(name); return `<span class="cic t-${l.tint} ${cls}">${svgI(l.icon)}</span>`; };
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1196,7 +1257,8 @@ const M0 = new Map(), M2 = new Map();
 const memo = (M, k, f) => { let v = M.get(k); if (v === undefined){ if (M.size > 3000) M.clear(); v = f(); M.set(k, v); } return v; };
 const e0 = n => { const v = Math.round(n || 0) || 0; return memo(M0, v, () => f0.format(v)); }, e2 = n => { const v = n || 0; return memo(M2, v, () => f2.format(v)); };
 const DF = {};
-const fdate = (d, o) => { const k = JSON.stringify(o); return (DF[k] || (DF[k] = new Intl.DateTimeFormat("fr-FR", o))).format(d); };
+const DFR = new Map();
+const fdate = (d, o) => { const k = JSON.stringify(o); return memo(DFR, k + d.getTime(), () => (DF[k] || (DF[k] = new Intl.DateTimeFormat("fr-FR", o))).format(d)); };
 const r2 = n => Math.round((n || 0) * 100) / 100;
 const pad = n => String(n).padStart(2,"0");
 const ymOf = d => d.getFullYear() + "-" + pad(d.getMonth() + 1);
@@ -1430,7 +1492,7 @@ function renderEvo(c, ready){
   else if (c.ph === "past") $("tPace").textContent = spentVar > budget ? "Mois terminé : " + e0(spentVar - budget) + " au-dessus du budget du quotidien." : "Mois terminé : " + e0(budget - spentVar) + " sous le budget du quotidien. Bravo !";
   else { const diff = spentVar - budget * today / D; $("tPace").textContent = diff > 0.5 ? "Attention : vous dépensez plus vite que prévu (" + e0(diff) + " d'avance sur le rythme)." : "Vous êtes dans les clous : " + e0(-diff) + " de marge sur le rythme prévu."; }
   fig("fDays", () => {
-    const el = $("fDays"), W = el.clientWidth, H = el.clientHeight; if (!W) return;
+    const el = $("fDays"), [W, H] = figWH(el); if (!W) return;
     const m = {l:42, r:4, t:10, b:24}, iw = W - m.l - m.r, ih = H - m.t - m.b;
     const tots = days.map(o => Object.values(o).reduce((a, v) => a + v, 0)), top = Math.max(1, ...tots), step = niceStep(top, 4), yMax = Math.ceil(top * 1.05 / step) * step;
     const band = iw / D, bw = Math.max(3, Math.min(16, band * .66)), Y = v => m.t + (1 - v / yMax) * ih;
@@ -1512,6 +1574,7 @@ function renderBudget(c, ready){
   $("bMain").hidden = !has;
   $("editBudget").hidden = !has; $("editBudget").disabled = !db || readOnly || !ready;
   $("bReset").hidden = !(ready && db && !readOnly && (c.b || txs.length));
+  $("bCats").hidden = !(db && !readOnly);
   if (!has) return;
   // budget du quotidien
   const lim = c.varBudget, sp = r2(c.varSpent - c.horsDep), over = lim > 0 && sp > lim + 0.004, near = !over && lim > 0 && sp >= .9 * lim;
@@ -1593,7 +1656,7 @@ function renderBilan(){
   const done = data.filter(x => x.r.ph === "past"), bestM = done.length ? done.reduce((a, x) => x.r.possible > a.r.possible ? x : a) : null;
   $("bFind").textContent = (bestM ? "Meilleur mois : " + label(bestM.ym) + " (" + e0(bestM.r.possible) + " possibles). " : "") + (totPos > 0 ? (totVer >= totPos * .8 ? "Vous mettez de côté l'essentiel de ce qui est possible." : "Vous pourriez verser " + e0(totPos - totVer) + " de plus sur la période.") : "");
   fig("fCols", () => {
-    const el = $("fCols"), W = el.clientWidth, H = el.clientHeight; if (!W) return;
+    const el = $("fCols"), [W, H] = figWH(el); if (!W) return;
     const m = {l:46, r:8, t:10, b:24}, iw = W - m.l - m.r, ih = H - m.t - m.b, n = data.length;
     const hi = Math.max(1, ...data.map(x => Math.max(x.r.possible, x.r.verse))), lo = Math.max(0, ...data.map(x => x.r.reste < 0 ? -x.r.reste : 0));
     const step = niceStep(hi + lo, 3), yMax = Math.ceil(hi * 1.05 / step) * step, yMin = lo ? -Math.ceil(lo * 1.05 / step) * step : 0;
@@ -1616,7 +1679,7 @@ function renderBilan(){
     });
   });
   fig("fLines", () => {
-    const el = $("fLines"), W = el.clientWidth, H = el.clientHeight; if (!W) return;
+    const el = $("fLines"), [W, H] = figWH(el); if (!W) return;
     const m = {l:46, r:14, t:12, b:24}, iw = W - m.l - m.r, ih = H - m.t - m.b, n = data.length;
     const hi = Math.max(1, ...data.map(x => Math.max(x.r.rev, x.r.fix + x.r.vr))), step = niceStep(hi, 3), yMax = Math.ceil(hi * 1.08 / step) * step;
     const X = i => n === 1 ? m.l + iw / 2 : m.l + i / (n - 1) * iw, Y = v => m.t + (1 - v / yMax) * ih;
@@ -1705,7 +1768,8 @@ function drawChips(auto = true){
   const others = list.filter(x => !isMain(x));
   const showAll = allCats || !others.length || others.length === list.length || (selCat && others.some(x => x.id === selCat.id));
   const chip = x => `<button type="button" class="chip${selCat && selCat.id === x.id ? " on" : ""}" role="option" aria-selected="${!!(selCat && selCat.id === x.id)}" data-id="${esc(x.id)}">${badge(x.name)}${esc(x.name)}</button>`;
-  $("aCats").innerHTML = (showAll ? list : list.filter(isMain)).map(chip).join("") + (showAll ? "" : `<button type="button" class="chip more" data-more="1">+ Autres catégories (${others.length})</button>`);
+  $("aCats").innerHTML = (showAll ? list : list.filter(isMain)).map(chip).join("") + (showAll ? "" : `<button type="button" class="chip more" data-more="1">+ Autres catégories (${others.length})</button>`)
+    + (kind === "depense" && db && !readOnly ? `<button type="button" class="chip more" data-cats="1">${svgI("pencil")}Modifier la liste</button>` : "");
   preview();
 }
 function setKind(k){
@@ -2065,6 +2129,133 @@ async function saveSetup(){
   finally { $("sSave").disabled = false; }
 }
 
+/* ---------- mes catégories de dépenses ---------- */
+const CAT_PROPOSED = {
+  variable:[...TEMPLATE.filter(([t]) => t === "variable").map(([, n]) => n), "Animaux", "Enfants & école", "Sport", "Maison & équipement", "Beauté & coiffure", "Transports en commun", "Dons & associations"],
+  fixe:[...TEMPLATE.filter(([t]) => t === "fixe").map(([, n]) => n), "Impôts", "Frais bancaires", "Crédit consommation", "Garde d'enfants"]
+};
+const CT_HELP = {variable:"Dépenses qui varient d'un mois à l'autre (courses, sorties, loisirs…).", fixe:"Montant régulier, souvent prélevé (loyer, factures, crédits…)."};
+const ctKey = n => norm(n).replace(/\s+/g, " ").trim();
+const CT_PROP_KEYS = new Set([...CAT_PROPOSED.variable, ...CAT_PROPOSED.fixe].map(ctKey));
+let ctFrom = null, ctNew = null, ctType = "variable", ctBusy = false;
+const ctLines = () => months[cur] && Array.isArray(months[cur].lines) ? months[cur].lines : null;
+const ctFind = (lines, name) => (lines || []).find(l => l && ctKey(l.name) === ctKey(name));
+const ctUses = id => txs.filter(t => t.lineId === id).length;
+function ctInfo(l){
+  const p = [], n = loaded.tx ? ctUses(l.id) : 0, a = Number(l.amount) || 0;
+  if (a > 0) p.push(e0(a) + (l.type === "fixe" ? "" : " prévus") + (l.type === "fixe" && l.day ? " · prélevé le " + l.day : ""));
+  if (n) p.push(n + " opération" + (n > 1 ? "s" : "") + " en " + monthWord(cur));
+  return p.join(" · ");
+}
+function setCtType(t){
+  ctType = t === "fixe" ? "fixe" : "variable";
+  $("ctType").querySelectorAll("[data-ct]").forEach(b => { b.classList.toggle("on", b.dataset.ct === ctType); b.setAttribute("aria-pressed", String(b.dataset.ct === ctType)); });
+  $("ctTypeHelp").textContent = CT_HELP[ctType];
+}
+function openCats(from){
+  if (!db || readOnly) return;
+  ctFrom = from || null; ctNew = null; $("ctName").value = ""; $("ctErr").textContent = ""; setCtType("variable");
+  drawCats(); $("toast").hidden = true; hideTip();
+  $("catSheet").hidden = false; $("catSheet").querySelector(".panel").scrollTop = 0;
+}
+function drawCats(){
+  const lines = ctLines(), has = !!lines;
+  $("ctScope").textContent = has ? "Pour " + label(cur) + " et les mois suivants. Les mois passés ne changent pas." : label(cur);
+  $("ctNoBud").hidden = has; $("ctBody").hidden = !has;
+  if (!has){
+    $("ctNoBudMsg").textContent = "Vos catégories de dépenses sont les lignes du budget du mois, et " + label(cur) + " n'a pas encore de budget. Créez-le d'abord : il reprend automatiquement les catégories du mois précédent.";
+    $("ctMakeBudTxt").textContent = "Créer le budget de " + monthWord(cur); return;
+  }
+  const exp = lines.filter(l => l && (l.type === "variable" || l.type === "fixe"));
+  const mine = exp.filter(l => !CT_PROP_KEYS.has(ctKey(l.name)));
+  $("ctMineN").textContent = mine.length ? String(mine.length) : "";
+  $("ctMine").innerHTML = mine.length ? mine.map(l => `<li><div class="ctrow" style="cursor:default">${badge(l.name)}<span><b>${esc(l.name)}</b><small>${esc([l.type === "fixe" ? "Charge fixe" : "Charge variable", ctInfo(l)].filter(Boolean).join(" · "))}</small></span><button type="button" class="ctdel" data-ctdel="${esc(l.id)}" aria-label="Supprimer la catégorie ${esc(l.name)}">${svgI("trash")}</button></div></li>`).join("")
+    : `<li class="ctempty">Aucune pour l'instant : ajoutez la vôtre ci-dessus.</li>`;
+  for (const t of ["variable", "fixe"]){
+    let on = 0;
+    $("ctProp-" + t).innerHTML = CAT_PROPOSED[t].map(name => {
+      const l = ctFind(exp, name), info = l ? ctInfo(l) : ""; if (l) on++;
+      return `<li><label class="ctrow">${badge(name)}<span><b>${esc(name)}</b>${info ? `<small>${esc(info)}</small>` : ""}</span><input type="checkbox" data-ctname="${esc(name)}" data-cttype="${t}"${l ? " checked" : ""}></label></li>`;
+    }).join("");
+    $("ctN-" + t).textContent = on + " sur " + CAT_PROPOSED[t].length;
+  }
+}
+// identifiant déjà utilisé pour ce nom dans un autre mois : l'historique (Évolution, mémoire des magasins…) reste relié
+function ctReuseId(name, type){
+  for (const ym of Object.keys(months).sort().reverse()){
+    const l = ctFind(months[ym] && months[ym].lines, name);
+    if (l && l.type === type && l.id) return l.id;
+  }
+  return uid();
+}
+// applique un changement au mois affiché et aux mois suivants déjà préparés ; retour arrière possible
+async function catApply(change, msg){
+  const yms = Object.keys(months).filter(k => k >= cur && months[k] && Array.isArray(months[k].lines)).sort();
+  const before = {}, writes = [];
+  for (const ym of yms){
+    const nl = change(months[ym].lines.map(l => ({...l})), ym);
+    if (!nl) continue;
+    before[ym] = months[ym]; writes.push([ym, {...months[ym], lines:nl, updatedAt:Date.now()}]);
+  }
+  if (!writes.length) return false;
+  const refresh = () => { render(); drawCats(); if (!$("addSheet").hidden) drawChips(false); };
+  writes.forEach(([ym, d]) => { months[ym] = d; }); refresh();
+  try { await Promise.all(writes.map(([ym, d]) => db.doc("months/" + ym).set(d))); }
+  catch(e){ for (const ym in before) months[ym] = before[ym]; refresh(); $("ctErr").textContent = errMsg(e); return false; }
+  toast(msg, async () => { for (const ym in before){ months[ym] = before[ym]; await db.doc("months/" + ym).set(before[ym]); } refresh(); });
+  return true;
+}
+async function ctAdd(name, type){
+  const id0 = ctReuseId(name, type);
+  return catApply(lines => {
+    if (ctFind(lines, name)) return null;
+    lines.push({id:lines.some(x => x.id === id0) ? uid() : id0, type, name, amount:0});
+    return lines;
+  }, "« " + name + " » ajoutée");
+}
+async function ctRemove(name){
+  // un mois suivant qui a déjà des opérations dans cette catégorie la garde
+  const keep = [];
+  for (const ym of Object.keys(months).filter(k => k > cur && months[k] && Array.isArray(months[k].lines)).sort()){
+    const l = ctFind(months[ym].lines, name); if (!l) continue;
+    try { const sn = await db.collection("months/" + ym + "/tx").get(); if (sn.docs.some(d => d.exists && d.data().lineId === l.id)) keep.push(ym); }
+    catch(e){ keep.push(ym); }
+  }
+  return catApply((lines, ym) => {
+    if (keep.includes(ym)) return null;
+    const l = ctFind(lines, name); if (!l) return null;
+    return lines.filter(x => x !== l);
+  }, "« " + name + " » retirée" + (keep.length ? " (gardée en " + keep.map(monthWord).join(", ") + ", déjà utilisée)" : ""));
+}
+// retirer : impossible si la catégorie a des opérations ce mois-ci
+function ctBlocked(name){
+  const l = ctFind(ctLines(), name); if (!l) return "";
+  if (!loaded.tx) return "Un instant : les opérations du mois se chargent.";
+  const n = ctUses(l.id);
+  return n ? "« " + l.name + " » a " + n + " opération" + (n > 1 ? "s" : "") + " en " + monthWord(cur) + " : changez-" + (n > 1 ? "les" : "la") + " de catégorie ou supprimez-" + (n > 1 ? "les" : "la") + " d'abord." : "";
+}
+async function ctRun(f){ if (ctBusy) return; ctBusy = true; try { await f(); } finally { ctBusy = false; } }
+async function ctSubmit(){
+  const raw = $("ctName").value.replace(/\s+/g, " ").trim().slice(0, 60);
+  $("ctErr").textContent = "";
+  if (!raw){ $("ctErr").textContent = "Écrivez le nom de la catégorie."; $("ctName").focus(); return; }
+  const lines = ctLines(); if (!lines) return;
+  const ex = ctFind(lines, raw);
+  if (ex){ $("ctErr").textContent = "« " + ex.name + " » existe déjà."; return; }
+  const prop = ["variable", "fixe"].flatMap(t => CAT_PROPOSED[t].map(n => [n, t])).find(([n]) => ctKey(n) === ctKey(raw));
+  const [name, type] = prop || [raw, ctType];
+  await ctRun(async () => { if (await ctAdd(name, type)){ ctNew = name; $("ctName").value = ""; setCtType("variable"); } });
+}
+// en revenant à la saisie : la nouvelle catégorie est déjà choisie
+function afterCats(){
+  if (ctFrom !== "add" || $("addSheet").hidden) { ctFrom = null; return; }
+  if (ctNew && kind === "depense"){
+    const x = catsFor("depense").find(c => ctKey(c.name) === ctKey(ctNew));
+    if (x){ selCat = x; allCats = true; $("aErr").textContent = ""; }
+  }
+  ctFrom = null; ctNew = null; drawChips(false);
+}
+
 /* ---------- exports ---------- */
 const frDate = d => /^\d{4}-\d{2}-\d{2}$/.test(d || "") ? d.slice(8,10) + "/" + d.slice(5,7) + "/" + d.slice(0,4) : "";
 const frNum = n => (Number(n) || 0).toFixed(2).replace(".", ",");
@@ -2216,28 +2407,51 @@ function makeDb(uid){
   const OB = "outbox:" + uid;
   let outbox = (() => { try { const v = JSON.parse(localStorage.getItem(OB)); return Array.isArray(v) ? v : []; } catch(e){ return []; } })();
   const saveOut = () => { try { localStorage.setItem(OB, JSON.stringify(outbox)); } catch(e){} netChanged(); };
-  let flushing = false;
+  let flushing = false, expiredSaid = false;
+  const dirty = new Set();
+  // une écriture concerne : le document lui-même, et la liste qui le contient
+  const touches = (l, p) => l.path === p || (l.kind === "col" && p.startsWith(l.path + "/") && p.split("/").length === l.path.split("/").length + 1);
   async function flush(){
     if (flushing || !outbox.length) return;
-    flushing = true; let failed = 0, sent = 0;
+    flushing = true; let failed = 0, refused = 0, sentOff = 0, expired = false;
     try {
       while (outbox.length){
         const op = outbox[0];
-        try { await writeRemote(op.path, op.data, op.mode); sent++; setOnline(true); }
-        catch(e){ if (isNet(e)){ setOnline(false); break; } failed++; console.error("Saisie refusée :", e); }
+        try { await writeRemote(op.path, op.data, op.mode); if (op.off) sentOff++; dirty.add(op.path); setOnline(true); }
+        catch(e){
+          if (isNet(e)){ outbox.forEach(o => { o.off = true; }); saveOut(); setOnline(false); break; }
+          if (e && e.code === "session_expired"){ expired = true; break; }   // gardée : partira après reconnexion
+          if (!op.tries){ op.tries = 1; saveOut(); await new Promise(r => setTimeout(r, 1500)); continue; }   // une seconde chance
+          if (op.off) failed++; else refused++; console.error("Saisie refusée :", e);
+        }
         outbox.shift(); saveOut();
       }
     } finally { flushing = false; }
-    if (failed) toast(failed + (failed > 1 ? " saisies faites hors connexion ont été refusées" : " saisie faite hors connexion a été refusée") + " par la base : vérifiez vos opérations.", null, "warn");
-    else if (sent && !outbox.length) toast(sent > 1 ? sent + " saisies faites hors connexion ont été envoyées" : "La saisie faite hors connexion a été envoyée");
-    if (!outbox.length) refreshSoon();
+    if (expired){ if (!expiredSaid){ expiredSaid = true; toast("Session expirée : reconnectez-vous. Vos saisies sont gardées et partiront ensuite.", null, "warn"); } }
+    else if (failed) toast(failed + (failed > 1 ? " saisies faites hors connexion ont été refusées" : " saisie faite hors connexion a été refusée") + " par la base : vérifiez vos opérations.", null, "warn");
+    else if (refused) toast((refused > 1 ? refused + " saisies n'ont pas pu être enregistrées" : "Une saisie n'a pas pu être enregistrée") + " (refusée par la base) : vérifiez vos opérations.", null, "warn");
+    else if (sentOff && !outbox.length) toast(sentOff > 1 ? sentOff + " saisies faites hors connexion ont été envoyées" : "La saisie faite hors connexion a été envoyée");
+    if (!outbox.length){ if (failed || refused) refreshSoon(); else refreshDirty(); }
+  }
+  // l'écran est prévenu tout de suite, à partir de la copie sur l'appareil (une fois pour plusieurs écritures d'affilée)
+  const emitQ = new Set(); let emitT = 0;
+  function emitLocal(path){
+    for (const l of listeners) if (touches(l, path)) emitQ.add(l);
+    if (emitT) return;
+    emitT = setTimeout(() => {
+      emitT = 0; const ls = [...emitQ]; emitQ.clear();
+      for (const l of ls){
+        if (!listeners.has(l)) continue;
+        const c = cget(l.path); if (!c) continue;
+        try { l.next(l.kind === "col" ? snapCol(c.map(([id, d]) => snapDoc(id, d))) : snapDoc(l.path.split("/").pop(), c[0])); } catch(e){ console.error(e); }
+      }
+    }, 0);
   }
   async function writeDoc(path, data, mode){
     applyLocal(path, data, mode);
-    if (outbox.length || !navigator.onLine){ outbox.push({path, data, mode}); saveOut(); setOnline(navigator.onLine && online); refreshSoon(); if (navigator.onLine) flush(); return; }
-    try { await writeRemote(path, data, mode); setOnline(true); }
-    catch(e){ if (!isNet(e)){ refreshSoon(); throw e; } outbox.push({path, data, mode}); saveOut(); setOnline(false); }
-    refreshSoon();
+    outbox.push({path, data, mode, at:Date.now(), off:!navigator.onLine}); saveOut();
+    emitLocal(path);
+    if (navigator.onLine) flush(); else setOnline(false);
   }
   async function run(l){
     if (!l.primed){
@@ -2248,8 +2462,12 @@ function makeDb(uid){
     try { const s = l.kind === "col" ? await readCol(l.path) : await readDoc(l.path); if (listeners.has(l)) l.next(s); }
     catch(e){ if (listeners.has(l) && l.err) l.err(e); }
   }
-  let soon = null;
+  let soon = null, soonD = null;
   function refreshSoon(){ clearTimeout(soon); soon = setTimeout(refresh, 120); }
+  function refreshDirty(){
+    clearTimeout(soonD);
+    soonD = setTimeout(async () => { const ps = [...dirty]; dirty.clear(); for (const l of [...listeners]) if (ps.some(p => touches(l, p))) await run(l); }, 150);
+  }
   async function refresh(){ if (outbox.length && navigator.onLine) await flush(); for (const l of [...listeners]) await run(l); }
   const docRef = path => ({id:path.split("/").pop(), path,
     get:() => readDoc(path), set:d => writeDoc(path, d, "set"), update:d => writeDoc(path, d, "update"), delete:() => writeDoc(path, null, "delete"),
@@ -2289,7 +2507,7 @@ function makeDb(uid){
     } catch(e){ if (!isNet(e)) throw e; setOnline(false); await slow(); return; }
     refreshSoon();
   }
-  return {doc:docRef, collection:colRef, refresh, flush, removeMonth, restoreMonth, pending:() => outbox.length, isOnline:() => online && navigator.onLine,
+  return {doc:docRef, collection:colRef, refresh, flush, removeMonth, restoreMonth, pending:() => outbox.length, oldest:() => outbox.length ? outbox[0].at || 0 : Date.now(), isOnline:() => online && navigator.onLine,
     clearLocal:keepOutbox => { try { Object.keys(localStorage).filter(k => k.startsWith("cache:" + uid + ":") || (k === OB && !keepOutbox)).forEach(k => localStorage.removeItem(k)); } catch(e){} }};
 }
 /* Photos personnelles : stockage Supabase, dossier privé par personne */
@@ -3028,10 +3246,13 @@ function parseReceipt(raw){
 
 /* ---------- réseau : hors connexion ---------- */
 const isNet = e => !navigator.onLine || /failed to fetch|load failed|networkerror|network request failed|fetch failed|err_internet|err_network/i.test(String(e && e.message || ""));
+let netT = 0;
 function netChanged(){
   const el = $("offBar"); if (!el) return;
   const n = db ? db.pending() : 0, off = db ? !db.isOnline() : !navigator.onLine;
-  el.hidden = !off && !n;
+  const slow = !!(n && db && Date.now() - db.oldest() > 1800);
+  clearTimeout(netT); if (!off && n && !slow) netT = setTimeout(netChanged, 1900);
+  el.hidden = !off && !slow;
   el.textContent = off ? "Hors connexion : continuez à saisir normalement" + (n ? ", " + n + (n > 1 ? " saisies seront envoyées" : " saisie sera envoyée") + " au retour du réseau." : ". Les chiffres affichés sont ceux de votre dernière connexion.") : n + (n > 1 ? " saisies en cours d'envoi…" : " saisie en cours d'envoi…");
   el.classList.toggle("off", off);
 }
@@ -3568,7 +3789,7 @@ document.querySelectorAll(".sheet").forEach(sh => {
     if (!fromTop && e.target.closest("input,textarea,select,.freq")) return;
     y0 = t.clientY; x0 = t.clientX; dy = 0; t0 = Date.now(); drag = false;
   }, {passive:true});
-  p.addEventListener("touchmove", e => {
+  const mv = e => {
     if (y0 === null) return;
     const t = e.touches[0]; dy = t.clientY - y0; const dx = t.clientX - x0;
     if (!drag){
@@ -3578,7 +3799,10 @@ document.querySelectorAll(".sheet").forEach(sh => {
     e.preventDefault();
     p.style.transition = "none"; p.style.transform = `translateY(${Math.max(0, dy)}px)`;
     sh.style.backgroundColor = `rgb(10 16 13 / ${Math.max(0, .42 * (1 - dy / 500))})`;
-  }, {passive:false});
+  };
+  let mvOn = false;
+  const syncMv = () => { const want = !sh.classList.contains("full") || p.scrollTop <= 1; if (want === mvOn) return; mvOn = want; if (want) p.addEventListener("touchmove", mv, {passive:false}); else p.removeEventListener("touchmove", mv); };
+  p.addEventListener("scroll", syncMv, {passive:true}); syncMv();
   const end = () => {
     if (y0 === null) return;
     const v = dy / Math.max(1, Date.now() - t0), was = drag; y0 = null; drag = false;
@@ -3960,6 +4184,11 @@ function drawFab(){
   const rt = refundTotals();
   $("fmRefundsSub").textContent = rt.inn > 0 && rt.out > 0 ? "On vous doit " + e2(rt.inn) + " · vous devez " + e2(rt.out) : rt.inn > 0 ? "On vous doit " + e2(rt.inn) : rt.out > 0 ? "Vous devez " + e2(rt.out) : "Qui a avancé quoi, et qui doit combien";
   $("fmReset").hidden = !db || readOnly; $("fmReset").nextElementSibling.hidden = $("fmReset").hidden;
+  const lc = lockCfg(), lon = !!(lc && me && lc.uid === me.id);
+  $("fmLockSub").textContent = lon ? "Activé" + (lc.cred ? " · avec Face ID / Touch ID" : " · code à 4 chiffres") : "Protéger l'appli par un code à l'ouverture";
+  const ln = (months[cur] && Array.isArray(months[cur].lines) ? months[cur].lines : []).filter(l => l && (l.type === "variable" || l.type === "fixe")).length;
+  $("fmCatsSub").textContent = ln ? ln + " catégorie" + (ln > 1 ? "s" : "") + " · en ajouter ou en retirer" : "Choisir celles que vous utilisez";
+  $("fmCats").hidden = !db || readOnly;
 }
 function openFab(kbd){
   if ($("addBtn").disabled || fabOpen()) return;
@@ -3986,6 +4215,34 @@ $("fmRefunds").onclick = fmGo(openRefunds);
 $("fmGuide").onclick = fmGo(openOnb);
 $("fmCopy").onclick = fmGo(copyXl);
 $("fmReset").onclick = fmGo(() => openReset(cur));
+$("fmCats").onclick = fmGo(() => openCats("menu"));
+$("fmLock").onclick = fmGo(openSec);
+$("bCats").onclick = () => openCats("budget");
+$("acCats").onclick = () => openCats("account");
+$("ctAdd").onclick = ctSubmit;
+$("ctName").addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); ctSubmit(); } });
+$("ctName").addEventListener("input", () => { $("ctErr").textContent = ""; });
+$("ctType").addEventListener("click", e => { const b = e.target.closest("[data-ct]"); if (b) setCtType(b.dataset.ct); });
+$("ctMakeBud").onclick = () => { hideSheet($("catSheet"), true); if (!$("addSheet").hidden) closeAdd(true); openSetup(); };
+$("catSheet").addEventListener("click", e => {
+  const cb = e.target.closest("input[data-ctname]");
+  if (cb){
+    const name = cb.dataset.ctname, type = cb.dataset.cttype;
+    if (ctBusy){ e.preventDefault(); return; }
+    if (!cb.checked){ const why = ctBlocked(name); if (why){ e.preventDefault(); toast(why); return; } ctRun(() => ctRemove(name)); }
+    else ctRun(() => ctAdd(name, type));
+    return;
+  }
+  const del = e.target.closest("[data-ctdel]");
+  if (del){
+    const l = (ctLines() || []).find(x => x.id === del.dataset.ctdel); if (!l || ctBusy) return;
+    const why = ctBlocked(l.name); if (why){ toast(why); return; }
+    ctRun(() => ctRemove(l.name));
+  }
+});
+new MutationObserver(() => { if ($("catSheet").hidden) afterCats(); }).observe($("catSheet"), {attributes:true, attributeFilter:["hidden"]});
+// Échap ferme seulement cette fenêtre si elle est par-dessus la saisie
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("catSheet").hidden && !isLocked()){ e.preventDefault(); e.stopImmediatePropagation(); hideSheet($("catSheet")); } }, true);
 $("fabMenu").addEventListener("keydown", e => {
   const items = [...$("fabMenu").querySelectorAll(".fmi:not([hidden])")], k = items.indexOf(document.activeElement);
   const go = i => { e.preventDefault(); items[(i + items.length) % items.length].focus(); };
@@ -4029,7 +4286,7 @@ $("aDel").onclick = () => { if (editing && editing.ym === cur) deleteTx(editing.
 $("aAmt").addEventListener("input", preview);
 $("aDate").addEventListener("input", preview);
 $("aAmt").addEventListener("keydown", e => { if (e.key === "Enter") saveTx(); });
-$("aCats").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; if (b.dataset.more){ allCats = true; drawChips(false); return; } selCat = catsFor(kind).find(x => x.id === b.dataset.id) || null; $("aErr").textContent = ""; drawChips(); });
+$("aCats").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; if (b.dataset.cats){ openCats("add"); return; } if (b.dataset.more){ allCats = true; drawChips(false); return; } selCat = catsFor(kind).find(x => x.id === b.dataset.id) || null; $("aErr").textContent = ""; drawChips(); });
 $("oSearch").addEventListener("input", () => renderOps(loaded.tx));
 $("oKind").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (!b) return; opsKind = b.dataset.k; $("oKind").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); renderOps(loaded.tx); });
 function closeSheet(id, instant){
@@ -4045,7 +4302,7 @@ document.addEventListener("keydown", e => {
   if (isLocked()) return;
   if (!$("pinSheet").hidden) closeSheet("pinSheet");
   if (!$("rfEditSheet").hidden){ $("rfEditSheet").hidden = true; return; }
-  ["setup","photos","account","projSheet","moveSheet","subEdit","subsSheet","legal","recap","refSheet","resetSheet"].forEach(id => { $(id).hidden = true; });
+  ["setup","photos","account","projSheet","moveSheet","subEdit","subsSheet","legal","recap","refSheet","resetSheet","secSheet"].forEach(id => { $(id).hidden = true; });
   if (!$("onb").hidden) endOnb(false);
 });
 document.querySelector(".wrap").addEventListener("click", e => {
@@ -4190,6 +4447,8 @@ document.addEventListener("keydown", e => {
 });
 $("lkOn").addEventListener("change", () => { const on = $("lkOn").checked; $("lkOn").checked = !on; if (!me) return; openPin(on ? "new" : "off"); });
 $("lkChange").onclick = () => openPin("change");
+function openSec(){ if (!me) return; syncLockUi(); $("toast").hidden = true; hideTip(); $("secSheet").hidden = false; }
+$("acSec").onclick = openSec;
 $("lkBioOn").addEventListener("change", async () => {
   const c = lockCfg(); if (!c) return;
   if ($("lkBioOn").checked){

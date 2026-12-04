@@ -38,6 +38,8 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{background:var(--bg);touch-action:manipulation}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+.scroller{position:fixed;top:0;left:0;right:0;bottom:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
 :root{--sat:0px;--topi:max(env(safe-area-inset-top, 0px), var(--sat))}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit}
@@ -687,6 +689,7 @@ body.nohelp .help{display:none!important}
     <button class="ib" data-mini="setBtn" aria-label="Réglages"><i data-ico="gear"></i></button>
   </div>
 </div>
+<div class="scroller" id="scroller">
 <header class="top" id="top">
   <img class="topimg" id="heroImg" alt="">
   <div class="tin">
@@ -826,6 +829,7 @@ body.nohelp .help{display:none!important}
     <p class="foot help">« Verser » met de l'argent de côté pour un projet. Vous pouvez le compter en même temps comme épargne versée du mois.</p>
   </section>
 </main>
+</div>
 
 <nav class="tabbar" aria-label="Onglets">
   <div class="tabs">
@@ -895,7 +899,8 @@ body.nohelp .help{display:none!important}
     <input type="file" id="pFile" accept="image/*" hidden>
     <div class="seg" id="pMode" style="margin-top:16px"><button data-m="jour" class="on">Changer chaque jour</button><button data-m="fixe">Toujours la même</button></div>
     <p class="err" id="pErr" style="margin-top:10px"></p>
-    <div class="bh" style="margin-top:6px"><h3 class="mini" id="defTitle">Illustrations de saison</h3><button class="link" id="defToggle" aria-pressed="true">Activées</button></div>
+    <div class="bh" style="margin-top:6px"><h3 class="mini" id="defTitle">Images de saison</h3><button class="link" id="defToggle" aria-pressed="true" hidden>Activées</button></div>
+    <div class="seg" id="artSeg" role="group" aria-label="Style des images du bandeau" style="margin-bottom:12px"><button data-art="aurore">Aurore</button><button data-art="lignes">Lignes</button><button data-art="photos">Photos</button><button data-art="aucune">Aucune</button></div>
     <div class="gal" id="defGal" style="grid-template-columns:repeat(4,minmax(0,1fr))"></div>
     <p class="small" id="defNote" style="margin:8px 0 14px"></p>
     <p class="small">Vos photos sont enregistrées avec votre compte et apparaissent sur tous vos appareils (6 au maximum).</p>
@@ -967,7 +972,8 @@ body.nohelp .help{display:none!important}
       <button class="btn danger" id="acDelete">Supprimer mon compte et mes données</button>
       <p class="err" id="acErr" style="margin-top:8px"></p>
     </div>
-    <p class="foot center">Mon budget · version 5.6</p>
+    <p class="foot center">Mon budget · version 5.7</p>
+    <p class="foot center small" id="diag" style="margin-top:2px;opacity:.75"></p>
   </div>
 </div>
 
@@ -1773,11 +1779,11 @@ function setTab(t, fromHash){
   TABS.forEach(x => { $("tab-" + x).hidden = x !== t; });
   document.querySelectorAll(".tb").forEach(b => { b.classList.toggle("on", b.dataset.tab === t); b.setAttribute("aria-current", b.dataset.tab === t ? "page" : "false"); });
   if (!fromHash && location.hash !== "#" + t) { try { history.replaceState(null, "", "#" + t); } catch(e){ location.hash = t; } }
-  window.scrollTo(0, 0);
+  $("scroller").scrollTop = 0;
   render();
   if (t === "evolution" && anMode === "annee") loadBilan();
 }
-function setAn(m){ anMode = m === "annee" ? "annee" : "mois"; syncAn(); hideTip(); window.scrollTo(0, 0); render(); if (anMode === "annee") loadBilan(); }
+function setAn(m){ anMode = m === "annee" ? "annee" : "mois"; syncAn(); hideTip(); $("scroller").scrollTop = 0; render(); if (anMode === "annee") loadBilan(); }
 function openMonth(ym){ cur = ym; if (db) watchTx(); setTab("accueil"); }
 
 /* ---------- saisie / modification ---------- */
@@ -2047,10 +2053,12 @@ async function saveRecal(e){
 }
 
 /* ---------- photos de fond ---------- */
-let assetsApi = null, look = {photos:[], mode:"jour", defaults:true}, lookRaw = {}, lookLoaded = false, photoBusy = false, armDel = -1;
+let assetsApi = null, look = {photos:[], mode:"jour", defaults:true, art:"aurore"}, lookRaw = {}, lookLoaded = false, photoBusy = false, armDel = -1;
 const seasonOf = ym => { const m = Number(String(ym).slice(5)); return m === 12 || m <= 2 ? "hiver" : m <= 5 ? "printemps" : m <= 8 ? "ete" : "automne"; };
 const SAISON = {hiver:"d'hiver", printemps:"de printemps", ete:"d'été", automne:"d'automne"};
-const defaultPhotos = ym => [1, 2, 3, 4].map(i => "photos/" + seasonOf(ym) + "-" + i + ".webp");
+const ART = {aurore:"Aurore", lignes:"Lignes", photos:"Photos"};
+const artOf = () => ART[look.art] ? look.art : "aurore";
+const defaultPhotos = ym => [1, 2, 3, 4].map(i => artOf() === "photos" ? "photos/" + seasonOf(ym) + "-" + i + ".webp" : "photos/art/" + artOf() + "-" + seasonOf(ym) + "-" + i + ".webp");
 const srcOf = p => signed[p.id] || "";
 function applyHero(){
   const ph = (look.photos || []).filter(p => p && typeof p.id === "string"), img = $("heroImg");
@@ -2061,7 +2069,7 @@ function applyHero(){
   const src = pickHero(list);
   if (img.getAttribute("src") === src){ if (img.complete && img.naturalWidth) img.classList.add("on"); return; }
   heroWant = src;
-  img.onerror = () => { img.classList.remove("on"); $("top").classList.add("nophoto"); };
+  img.onerror = () => { const f = img.getAttribute("src") || ""; if (f.includes("photos/art/")){ img.src = "photos/" + seasonOf(cur) + "-1.webp"; return; } img.classList.remove("on"); $("top").classList.add("nophoto"); };
   if (!img.getAttribute("src") || !img.classList.contains("on")){ img.classList.remove("on"); img.onload = () => img.classList.add("on"); img.src = src; return; }
   const pre = new Image(); pre.src = src;
   (pre.decode ? pre.decode() : new Promise(r => { pre.onload = r; })).catch(() => {}).then(() => { if (heroWant === src){ img.onload = null; img.src = src; img.classList.add("on"); } });
@@ -2080,9 +2088,11 @@ function drawGallery(){
   $("pMode").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.m === (look.mode === "fixe" ? "fixe" : "jour")));
   const on = look.defaults !== false;
   $("defToggle").textContent = on ? "Activées" : "Désactivées"; $("defToggle").setAttribute("aria-pressed", on ? "true" : "false");
+  const cho = on ? artOf() : "aucune";
+  $("artSeg").querySelectorAll("[data-art]").forEach(b => { b.classList.toggle("on", b.dataset.art === cho); b.setAttribute("aria-pressed", String(b.dataset.art === cho)); });
   $("defTitle").textContent = "Illustrations " + SAISON[seasonOf(cur)];
   $("defGal").innerHTML = defaultPhotos(cur).map((u, i) => `<div class="gph"${on ? "" : ' style="opacity:.4"'}><img src="${u}" alt="Illustration ${i + 1}" loading="lazy"></div>`).join("");
-  $("defNote").textContent = (ph.length ? "Vos photos passent avant ces illustrations. " : "") + "Sans photo de votre part, le bandeau affiche ces illustrations, qui suivent la saison du mois affiché. Ce sont des images générées par IA, issues d'une banque d'images libre de droits (licence CC0) : ce ne sont pas de vraies photographies.";
+  $("defNote").textContent = (ph.length ? "Vos photos passent avant ces images. " : "") + (!on ? "Le bandeau reste uni, sans image." : artOf() === "photos" ? "Photos de saison : images générées par IA, issues d'une banque d'images libre de droits (licence CC0) ; ce ne sont pas de vraies photographies." : "Compositions graphiques créées pour l'appli : 4 par saison, elles suivent la saison du mois affiché et s'accordent au thème clair ou sombre.");
 }
 function openPhotos(){ armDel = -1; $("pErr").textContent = ""; drawGallery(); $("toast").hidden = true; $("photos").hidden = false; }
 async function saveLook(changes, errEl){
@@ -2709,7 +2719,7 @@ function startData(){
     const d = sn.exists ? sn.data() || {} : {};
     lookRaw = d; lookLoaded = true;
     if (["auto","light","dark"].includes(d.theme) && d.theme !== (store.get("theme") || "auto")) applyTheme(d.theme, false);
-    look = {photos:Array.isArray(d.photos) ? d.photos.filter(p => p && typeof p.id === "string").slice(0, 6) : [], mode:d.mode === "fixe" ? "fixe" : "jour", defaults:d.defaults !== false};
+    look = {photos:Array.isArray(d.photos) ? d.photos.filter(p => p && typeof p.id === "string").slice(0, 6) : [], mode:d.mode === "fixe" ? "fixe" : "jour", defaults:d.defaults !== false, art:ART[d.art] ? d.art : "aurore"};
     applyHero(); fetchSigned(); if (!$("photos").hidden) drawGallery();
     if (!$("account").hidden) syncAutoSeg();
     render(); maybeOnboard();
@@ -2729,7 +2739,17 @@ function startData(){
 }
 /* ---------- mon compte ---------- */
 let armAccDel = false;
+function diagText(){
+  try {
+    const p = document.createElement("div"); p.style.cssText = "position:fixed;top:0;left:0;width:1px;height:env(safe-area-inset-top, 0px);visibility:hidden"; document.body.appendChild(p);
+    const ins = Math.round(p.getBoundingClientRect().height); p.remove();
+    const st = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+    const ios = (navigator.userAgent.match(/OS (\d+)_(\d+)/) || []).slice(1).join(".");
+    return "Affichage : écran " + screen.width + "×" + screen.height + " · zone " + innerWidth + "×" + innerHeight + " · marge haut " + ins + " px" + (topi > ins ? " (secours " + topi + ")" : "") + " · " + (st ? "appli d'écran d'accueil" : "navigateur") + (ios ? " · iOS " + ios : "");
+  } catch(e){ return ""; }
+}
 function openAccount(){
+  $("diag").textContent = diagText();
   armAccDel = false; $("acErr").textContent = ""; $("acDelete").textContent = "Supprimer mon compte et mes données";
   $("acEmail").textContent = me ? me.email || "" : "";
   $("acContact").textContent = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(CFG.contact || "") ? CFG.contact : "le créateur de l'application";
@@ -3507,6 +3527,15 @@ document.addEventListener("visibilitychange", () => {
 addEventListener("pageshow", () => { if (document.visibilityState === "visible") document.body.classList.remove("veil"); });
 addEventListener("pointerdown", () => { if (document.body.classList.contains("veil") && document.visibilityState === "visible") document.body.classList.remove("veil"); }, {capture:true, passive:true});
 
+function healViewport(){
+  const ae = document.activeElement;
+  if (ae && ae.matches && ae.matches("input:not([type=checkbox]):not([type=radio]),textarea,select")) return;   // on est passé à un autre champ
+  if (window.scrollY || document.documentElement.scrollTop || document.body.scrollTop){ window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; }
+  const tb = document.querySelector(".tabbar"); if (tb){ tb.style.display = "none"; void tb.offsetHeight; tb.style.display = ""; }
+}
+document.addEventListener("focusout", e => { if (e.target && e.target.matches && e.target.matches("input,textarea,select")) setTimeout(healViewport, 160); });
+if (window.visualViewport){ let vvT = 0; visualViewport.addEventListener("resize", () => { clearTimeout(vvT); vvT = setTimeout(() => { if (visualViewport.height > innerHeight * 0.85) healViewport(); }, 200); }); }
+
 /* ---------- sauvegarde complète et restauration ---------- */
 let restoreData = null, bkArm = false;
 const plur = (n, w) => n + " " + w + (n > 1 ? "s" : "");
@@ -4236,7 +4265,7 @@ function syncMini(){
   miniOn = on; document.body.classList.toggle("minion", on);
   $("mini").inert = !on; $("mini").setAttribute("aria-hidden", String(!on));
 }
-addEventListener("scroll", () => { if (!miniRaf) miniRaf = requestAnimationFrame(syncMini); }, {passive:true});
+$("scroller").addEventListener("scroll", () => { if (!miniRaf) miniRaf = requestAnimationFrame(syncMini); }, {passive:true});
 $("mini").addEventListener("click", e => { const b = e.target.closest("[data-mini]"); if (!b) return; const k = b.dataset.mini; if (k === "prev" || k === "next") goMonth(k === "next" ? 1 : -1); else $(k).click(); });
 function drawMini(lab, val, code){ $("miniMonth").textContent = label(cur); $("miniLab").textContent = lab; $("miniVal").textContent = val; $("miniVal").dataset.code = code; }
 
@@ -4340,6 +4369,12 @@ $("gal").addEventListener("click", e => {
 $("pFile").addEventListener("change", () => { const f = $("pFile").files && $("pFile").files[0]; $("pFile").value = ""; if (f) addPhoto(f); });
 $("pMode").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (!b || !db) return; saveLook({mode:b.dataset.m}, $("pErr")); });
 $("defToggle").addEventListener("click", () => { if (!db) return; saveLook({defaults:look.defaults === false}, $("pErr")); });
+$("artSeg").addEventListener("click", e => {
+  const b = e.target.closest("[data-art]"); if (!b || !db) return;
+  const a = b.dataset.art;
+  const ch = a === "aucune" ? {defaults:false} : {defaults:true, art:a};
+  look = {...look, ...ch}; drawGallery(); applyHero(); saveLook(ch, $("pErr"));
+});
 $("aFile").addEventListener("change", () => { const f = $("aFile").files && $("aFile").files[0]; $("aFile").value = ""; if (f) readTicket(f); });
 $("recalBtn").onclick = () => { $("recalForm").hidden = false; $("recalAmt").value = ""; $("recalAmt").focus(); };
 $("recalNo").onclick = () => { $("recalForm").hidden = true; };
@@ -4392,7 +4427,7 @@ document.querySelector(".wrap").addEventListener("click", e => {
   const row = e.target.closest("[data-cat]");
   if (row && db && !readOnly){ const L = (months[cur] && Array.isArray(months[cur].lines) ? months[cur].lines : []).find(l => l.id === row.dataset.cat); openAdd(L && L.type === "revenu" ? "rentree" : "depense", row.dataset.cat); }
 });
-document.addEventListener("scroll", hideTip, {passive:true});
+$("scroller").addEventListener("scroll", hideTip, {passive:true});
 $("sBody").addEventListener("input", e => {
   const row = e.target.closest(".sline"); if (!row) return;
   const l = draft.lines.find(x => x.id === row.dataset.id); if (!l) return;
